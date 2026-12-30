@@ -4,6 +4,11 @@
   "private": true,
   "packageManager": "npm@10.9.8",
   "scripts": {
+    "inquiry:stage": "node scripts/stage-inquiry-release.mjs",
+    "inquiry:test": "node --test scripts/*inquiry*.test.mjs scripts/cloudflare-worker.test.mjs",
+    "inquiry:browser": "node scripts/smoke-inquiry-browser.mjs",
+    "cloudflare:prepare": "node scripts/prepare-cloudflare.mjs",
+    "cloudflare:deploy": "wrangler deploy --config wrangler.jsonc",
     "cache-core": "node scripts/cache-release-slice.mjs core",
     "cache-media-0": "node scripts/cache-release-slice.mjs 0",
     "cache-media-1": "node scripts/cache-release-slice.mjs 1",
@@ -24,5 +29,11 @@
     "index-audit": "node scripts/product-index-audit.mjs --write",
     "localized-index-audit": "node scripts/localized-product-index-audit.mjs",
     "release": "node scripts/verify-release-output.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "10.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
   }
 }
