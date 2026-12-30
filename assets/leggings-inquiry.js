@@ -48,11 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = `https://wa.me/8618020755949?text=${encodeURIComponent(draft())}`;
     track('whatsapp_draft_opened', { project_route:route.value || 'unspecified' });
     status.textContent = french ? 'Brouillon préparé. Vérifiez-le et envoyez-le dans WhatsApp. Vos informations restent dans ce formulaire.' : 'Draft prepared. Review and send it in WhatsApp. Your details remain in this form.';
-    const popup = window.open('', '_blank');
-    if (popup) {
-      popup.opener = null; popup.location.replace(target);
-      window.setTimeout(() => { pending = false; submit.disabled = false; }, 2500);
-    } else window.location.assign(target);
+    try {
+      window.GSWInquiry.openWhatsApp(form, target);
+    } finally {
+      pending = false;
+      submit.disabled = false;
+    }
   });
   email.addEventListener('click', () => {
     if (!form.reportValidity()) return;

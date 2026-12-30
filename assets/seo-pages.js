@@ -146,13 +146,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const number = form.dataset.whatsappNumber || "8618020755949";
       const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}`;
-      const whatsappWindow = window.open("", "_blank");
-      if (whatsappWindow) {
-        whatsappWindow.opener = null;
-        whatsappWindow.location.replace(whatsappUrl);
-        window.setTimeout(releaseForm, 2500);
-      } else {
-        window.location.assign(whatsappUrl);
+      try {
+        window.GSWInquiry.openWhatsApp(form, whatsappUrl);
+      } finally {
+        releaseForm();
       }
     });
   });

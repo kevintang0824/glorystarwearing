@@ -82,13 +82,17 @@
       const button=form.querySelector('[type="submit"]');
       button.disabled=true;button.setAttribute('aria-busy','true');
       const lines=[u.greeting,''];
-      for(const field of form.querySelectorAll('input,textarea')) if(field.value.trim()) lines.push(`${field.dataset.label}: ${field.value.trim()}`);
+      for(const field of form.querySelectorAll('input[data-label],textarea[data-label]')) if(field.value.trim()) lines.push(`${field.dataset.label}: ${field.value.trim()}`);
       if(sku) lines.push(`${u.reference}: ${sku}`);
       if(source) lines.push(`${u.source}: ${source}`);
       const url=`https://wa.me/8618020755949?text=${encodeURIComponent(lines.join('\n'))}`;
-      const destination=window.open('','_blank');
-      if(destination) {destination.opener=null;destination.location.replace(url);setTimeout(()=>{form.dataset.submitting='false';button.disabled=false;button.removeAttribute('aria-busy');},2500);}
-      else location.assign(url);
+      try {
+        window.GSWInquiry.openWhatsApp(form,url);
+      } finally {
+        form.dataset.submitting='false';
+        button.disabled=false;
+        button.removeAttribute('aria-busy');
+      }
     });
   }
 })();

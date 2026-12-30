@@ -256,7 +256,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <!-- Google tag (gtag.js) snippet added by Site Kit -->
 
 <!-- Google Analytics snippet added by Site Kit -->
-<script defer src="/assets/inquiry-email.js?v=20261117-1"></script>
+<script defer src="/assets/inquiry-email.js?v=20261230-inquiry"></script>
 <script defer src="/assets/privacy-controls.js?v=20261109-2" data-measurement-id="G-G2KNP547HS"></script>
 
 <!-- End Google tag (gtag.js) snippet added by Site Kit -->
@@ -2519,7 +2519,7 @@ class="post-11 page type-page status-publish has-post-thumbnail ast-article-sing
 				}
 			};
 
-			const details = Array.from(form.querySelectorAll("input:not([type='hidden']), select, textarea"))
+			const details = Array.from(form.querySelectorAll("input:not([type='hidden']):not([name='website_confirm']), select, textarea"))
 				.map(function (field) {
 					const group = field.closest(".elementor-field-group");
 					const label = group && group.querySelector("label");
@@ -2544,13 +2544,10 @@ class="post-11 page type-page status-publish has-post-thumbnail ast-article-sing
 			}
 
 			const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
-			const whatsappWindow = window.open("", "_blank");
-			if (whatsappWindow) {
-				whatsappWindow.opener = null;
-				whatsappWindow.location.replace(whatsappUrl);
-				window.setTimeout(releaseForm, 2500);
-			} else {
-				window.location.assign(whatsappUrl);
+			try {
+				window.GSWInquiry.openWhatsApp(form, whatsappUrl);
+			} finally {
+				releaseForm();
 			}
 		}, true);
 	});

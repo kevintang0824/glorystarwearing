@@ -9,17 +9,24 @@
   "preview_urls": false,
   "routes": [{"pattern": "glorystarwearing.com/*", "zone_name": "glorystarwearing.com"}],
   "assets": {
-    "directory": ".wrangler/deploy-assets",
+    "directory": ".wrangler/inquiry-release",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/api"]
   },
   "vars": {
-    "INQUIRY_EMAIL_ENABLED": "false",
+    "INQUIRY_EMAIL_ENABLED": "true",
     "SMTP_HOST": "smtp.qiye.163.com",
     "SMTP_PORT": "465",
     "SMTP_USER": "kevin@glorystarwears.com"
   },
-  "observability": {"enabled": true, "head_sampling_rate": 0.1}
+  "d1_databases": [{
+    "binding": "INQUIRY_DB",
+    "database_name": "glorystarwearing-inquiries",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "observability": {"enabled": false}
 }

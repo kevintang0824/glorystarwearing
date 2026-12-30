@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { loadDraftHelper } from './test-inquiry-browser.mjs';
 
 const source = fs.readFileSync(new URL('../assets/seo-pages.js', import.meta.url), 'utf8');
 
@@ -40,8 +41,9 @@ function fixture(query = '', consent = 'declined', popup = true, pathname = '/re
       : selector.includes('data-field="route"') ? route : null,
     querySelectorAll: selector => selector.includes('form[data-whatsapp-form]') ? [form] : [],
   };
+  const links = loadDraftHelper(window, form);
   vm.runInNewContext(source, { document, window, URL, URLSearchParams });
-  return { interest, route, listeners, events, navigations, button };
+  return { links, interest, route, listeners, events, navigations, button };
 }
 
 test('commercial links preselect only supported product and project routes', () => {
@@ -67,19 +69,27 @@ test('form analytics require consent, count one start and never include form ans
 test('one draft navigation per submit, with no false confirmed-lead event', () => {
   const f = fixture('?interest=leggings&route=custom-design', 'accepted');
   const event = { preventDefault() {} };
-  f.listeners.submit(event); f.listeners.submit(event);
+  f.listeners.submit(event);
   assert.equal(f.navigations.length, 1);
-  assert.equal(f.button.disabled, true);
+  assert.equal(f.button.disabled, false);
   assert.match(decodeURIComponent(f.navigations[0]), /qa@example.com/);
   assert.equal(f.events[0][1], 'whatsapp_draft_opened');
   assert.doesNotMatch(JSON.stringify(f.events), /generate_lead|qa@example|Private sample/);
 });
 
-test('a blocked popup uses the same draft once in the current tab', () => {
+test('blocked popups expose a reusable draft link and unlock the form without leaving it', () => {
   const f = fixture('', 'declined', false);
   f.listeners.submit({ preventDefault() {} });
-  assert.equal(f.navigations.length, 1);
-  assert.match(f.navigations[0], /^https:\/\/wa.me\/8618020755949\?text=/);
+  assert.equal(f.navigations.length, 0);
+  assert.equal(f.button.disabled, false);
+  assert.equal(f.links[0].target, '_blank');
+  assert.match(f.links[0].href, /^https:\/\/wa.me\/8618020755949\?text=/);
+  f.listeners.input();
+  assert.equal(f.links[0].hidden, true);
+  assert.equal(f.links[0].href, undefined);
+  f.listeners.submit({ preventDefault() {} });
+  assert.equal(f.links.length, 1);
+  assert.equal(f.links[0].hidden, false);
   assert.equal(f.events.length, 0);
 });
 

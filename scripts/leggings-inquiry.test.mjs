@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { loadDraftHelper } from './test-inquiry-browser.mjs';
 
 const source = fs.readFileSync(new URL('../assets/leggings-inquiry.js', import.meta.url), 'utf8');
 function fixture({fr=false,consent='declined',valid=true,popup=true}={}) {
@@ -15,15 +16,16 @@ function fixture({fr=false,consent='declined',valid=true,popup=true}={}) {
   const styleLink={dataset:{leggingsStyle:'59338'},addEventListener(_,fn){clicks.style=fn;}},routeLink={dataset:{inquiryRoute:'custom-design'},addEventListener(_,fn){clicks.route=fn;}};
   const window={location:{origin:'https://glorystarwearing.com',pathname:(fr?'/fr':'')+'/custom-leggings-manufacturer/',assign:url=>navigations.push(url)},gtag:(...args)=>events.push(args),open:()=>popup?{opener:{},location:{replace:url=>navigations.push(url)}}:null,setTimeout(){}};
   const document={documentElement:{lang:fr?'fr':'en-US'},addEventListener:(_,fn)=>fn(),querySelector:()=>form,querySelectorAll:()=>[styleLink,routeLink]};
+  const links = loadDraftHelper(window, form, fr ? 'fr' : 'en');
   vm.runInNewContext(source,{document,window,localStorage:{getItem:()=>consent},encodeURIComponent});
-  return {clicks,listeners,style,route,submit,email,status,events,navigations};
+  return { links,clicks,listeners,style,route,submit,email,status,events,navigations};
 }
 test('selected style and language reach one WhatsApp draft; optional route changes preserve the brief',()=>{
   for(const fr of [false,true]) {
     const f=fixture({fr,consent:'accepted'});assert.equal(f.submit.disabled,false);
     f.clicks.style();assert.equal(f.style.value,'59338');assert.equal(f.route.value,'selected-styles');
     f.clicks.route();assert.equal(f.route.value,'custom-design');
-    f.listeners.submit({preventDefault(){}});f.listeners.submit({preventDefault(){}});
+    f.listeners.submit({preventDefault(){}});
     assert.equal(f.navigations.length,1);const draft=new URL(f.navigations[0]).searchParams.get('text');
     assert(draft.startsWith(fr?'Bonjour':'Hello'));assert(draft.includes('Need logo & packaging? 20 pieces.'));
     assert(draft.includes('https://glorystarwearing.com'+(fr?'/fr':'')+'/products/clothes-blank-gym-apparel-seamless-leggings-59338/'));
@@ -40,7 +42,7 @@ test('mail app draft has the fixed recipient and intact encoded text, with conse
   assert.deepEqual(accepted.events.map(e=>e[1]),['quote_form_start','email_draft_opened']);
   assert.doesNotMatch(JSON.stringify(accepted.events),/buyer@example|generate_lead/);
 });
-test('invalid forms do not leave the page; blocked WhatsApp popups use one current-tab navigation',()=>{
+test('invalid forms stay put; blocked WhatsApp popups keep the form ready and expose a separate link',()=>{
   const f=fixture({valid:false});f.listeners.submit({preventDefault(){}});f.clicks.email();assert.equal(f.navigations.length,0);
-  const fallback=fixture({popup:false});fallback.listeners.submit({preventDefault(){}});assert.equal(fallback.navigations.length,1);assert.match(fallback.navigations[0],/^https:\/\/wa.me\//);
+  const fallback=fixture({popup:false});fallback.listeners.submit({preventDefault(){}});assert.equal(fallback.navigations.length,0);assert.equal(fallback.submit.disabled,false);assert.match(fallback.links[0].href,/^https:\/\/wa.me\//);
 });

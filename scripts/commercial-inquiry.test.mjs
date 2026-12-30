@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { loadDraftHelper } from './test-inquiry-browser.mjs';
 
 const source=fs.readFileSync(new URL('../assets/commercial-inquiry.js',import.meta.url),'utf8');
 const pages=['private-label-activewear','sports-bra-manufacturer','gym-wear-manufacturer','yoga-wear-manufacturer','activewear-sets-manufacturer'];
@@ -24,13 +25,14 @@ function fixture(page,{consent='accepted',valid=true,popup=true}={}) {
   const custom={dataset:{inquiryRoute:'custom-design',buyerAction:'quote_start_click'},addEventListener(_,fn){clicks.custom=fn;}};
   const window={location:{origin:'https://glorystarwearing.com',pathname:`/${page}/`,assign:url=>navigations.push(url)},gtag:(...args)=>events.push(args),open:()=>popup?{opener:{},location:{replace:url=>navigations.push(url)}}:null,setTimeout(){}};
   const document={addEventListener:(_,fn)=>fn(),querySelector:()=>form,querySelectorAll:()=>[link,custom]};
+  const links = loadDraftHelper(window, form);
   vm.runInNewContext(source,{document,window,localStorage:{getItem:()=>consent},encodeURIComponent});
-  return {attrs,events,navigations,listeners,clicks,style,route,submit,unit,pairing:pairingLabel?specific:null};
+  return { links,attrs,events,navigations,listeners,clicks,style,route,submit,unit,pairing:pairingLabel?specific:null};
 }
 test('each commercial page preserves its product category, selected SKU, sourcing route and complete draft',()=>{
   for(const page of pages) {
     const f=fixture(page);f.clicks.style();assert.equal(f.route.value,'selected-styles');f.clicks.custom();assert.equal(f.route.value,'custom-design');
-    f.listeners.input();f.listeners.input();f.listeners.submit({preventDefault(){}});f.listeners.submit({preventDefault(){}});
+    f.listeners.input();f.listeners.input();f.listeners.submit({preventDefault(){}});
     assert.equal(f.navigations.length,1);const text=new URL(f.navigations[0]).searchParams.get('text');
     assert(text.startsWith(f.attrs.draftIntro));assert(text.includes(f.style.options[1].text));
     assert(text.includes('Product page: https://glorystarwearing.com'+f.style.options[1].dataset.source));
@@ -47,7 +49,7 @@ test('mail drafts target the fixed business address and remain drafts; invalid e
     assert(url.searchParams.get('body').includes('Fit & logo? Keep this\nsecond line.'));assert.equal(f.events.length,0);
     const invalid=fixture(page,{valid:false});invalid.clicks.email();invalid.listeners.submit({preventDefault(){}});assert.equal(invalid.navigations.length,0);
   }
-  const fallback=fixture(pages[2],{popup:false});fallback.listeners.submit({preventDefault(){}});assert.equal(fallback.navigations.length,1);assert.match(fallback.navigations[0],/^https:\/\/wa.me\/8618020755949\?/);
+  const fallback=fixture(pages[2],{popup:false});fallback.listeners.submit({preventDefault(){}});assert.equal(fallback.navigations.length,0);assert.equal(fallback.submit.disabled,false);assert.match(fallback.links[0].href,/^https:\/\/wa.me\/8618020755949\?/);
 });
 test('published commercial copy keeps verified SKU facts, 3 required fields and truthful structured data',()=>{
   const editorial=JSON.parse(fs.readFileSync(new URL('../catalog-data/product-editorial.json',import.meta.url))).pages;

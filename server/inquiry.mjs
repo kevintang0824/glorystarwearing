@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export const recipient = 'kevin@glorystarwears.com';
 const origins = new Set(['https://glorystarwearing.com', 'https://www.glorystarwearing.com']);
 const limits = { name:150, email:254, message:1500, interest:100, country:150, whatsapp:40, company:150, website:500, route:150, quantity:200, timing:200, referral:150, sku:100, product:300, source:600, page:600, unit:100, specific:200, formName:100, language:20 };
-const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
 const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export function smtpSettings(env) {
@@ -19,7 +19,7 @@ export function smtpSettings(env) {
 
 export function validateInquiry(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body) || Buffer.byteLength(JSON.stringify(body)) > 12000) return null;
-  if (!idPattern.test(body.requestId || '') || body.website_confirm) return null;
+  if (typeof body.requestId !== 'string' || !idPattern.test(body.requestId) || body.website_confirm) return null;
   const values = {};
   for (const [key,max] of Object.entries(limits)) {
     if (body[key] != null && typeof body[key] !== 'string') return null;
@@ -32,11 +32,32 @@ export function validateInquiry(body) {
     if (!values[key]) continue;
     try {
       const url = new URL(values[key]);
-      if (!origins.has(url.origin)) return null;
-      values[key] = url.origin + url.pathname;
+      if (!origins.has(url.origin) || url.username || url.password) return null;
+      if (key === 'source' && !/^\/(?:fr\/|es\/|pt\/|ru\/|zh-cn\/)?products\/[a-z0-9-]+\/$/.test(url.pathname)) return null;
+      values[key] = 'https://glorystarwearing.com' + url.pathname;
     } catch { return null; }
   }
   return { requestId:body.requestId.toLowerCase(), values };
+}
+
+export function inquiryMail(inquiry, timestamp) {
+  const { requestId, values } = inquiry;
+  return {
+    from: { name: 'Glory Star Wear website', address: recipient },
+    to: recipient,
+    replyTo: { address: values.email },
+    subject: ['Glory Star Wear website inquiry', values.sku?.replace(/\s+/g, ' '), requestId].filter(Boolean).join(' · '),
+    messageId: `<${requestId}@glorystarwearing.com>`,
+    text: [
+      'Glory Star Wear · https://glorystarwearing.com/',
+      `Inquiry reference: ${requestId}`,
+      `Received UTC: ${new Date(timestamp).toISOString()}`,
+      `Requirements:\n${values.message}`,
+      ...Object.entries(values).filter(([key, value]) => value && key !== 'message').map(([key, value]) => `${key}: ${value}`),
+    ].join('\n\n'),
+    disableFileAccess: true,
+    disableUrlAccess: true,
+  };
 }
 
 // These guards bound abuse/retries per warm function instance. Provider quotas
@@ -97,15 +118,7 @@ export function createInquiryHandler({ env=process.env, sendMail, verifyMail, lo
     counter.count++; attempts.set(client,counter);
     const promise = (async () => {
       try {
-        const result = await sendMail({
-          from:{ name:'Glory Star Wear website', address:recipient }, to:recipient,
-          replyTo:{ address:inquiry.values.email },
-          subject:`Website inquiry ${inquiry.requestId}`,
-          messageId:`<${inquiry.requestId}@glorystarwearing.com>`,
-          text:[`Inquiry reference: ${inquiry.requestId}`,`Received UTC: ${new Date(timestamp).toISOString()}`,
-            ...Object.entries(inquiry.values).filter(([,value]) => value).map(([label,value]) => `${label}: ${value}`)].join('\n\n'),
-          disableFileAccess:true, disableUrlAccess:true,
-        });
+        const result = await sendMail(inquiryMail(inquiry, timestamp));
         if (!result.accepted?.some(address => String(address).toLowerCase() === recipient)) {
           diagnostic('inquiry_mail_not_accepted',inquiry.requestId); return [502,{ error:'delivery_not_accepted' }];
         }

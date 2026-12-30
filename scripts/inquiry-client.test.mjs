@@ -7,7 +7,7 @@ import { validateInquiry } from '../server/inquiry.mjs';
 const source = fs.readFileSync(new URL('../assets/inquiry-email.js', import.meta.url), 'utf8');
 
 async function submitInquiry(prefix, productSource, settings={}) {
-  const elements = [], requests = [], events=[];
+  const elements = [], requests = [], events=[], navigations=[];
   const field = value => ({ value });
   const values = {
     '[autocomplete="name"], [name="name"]':field('QA buyer'), 'input[type="email"]':field('qa@example.test'),
@@ -41,18 +41,18 @@ async function submitInquiry(prefix, productSource, settings={}) {
   };
   let ids=0;
   const window = {
-    location:{origin:'https://glorystarwearing.com',pathname:`/${prefix ? prefix+'/' : ''}${page}/`,search:'?'+new URLSearchParams({sku:'SP-test',product:'Test bra',source:productSource})},
+    location:{origin:'https://glorystarwearing.com',pathname:`/${prefix ? prefix+'/' : ''}${page}/`,search:'?'+new URLSearchParams({sku:'SP-test',product:'Test bra',source:productSource}),assign:url=>navigations.push(url)},
     crypto:{randomUUID:()=>`a344f680-a4cb-4fad-9d22-b8f645b0dbe${ids++}`},setTimeout(){},clearTimeout(){},gtag:(...args)=>events.push(args),
   };
   const fetch = async (_,options={}) => {
-    if (!options.body) return {ok:true,json:async()=>({enabled:settings.enabled!==false})};
+    assert.ok(options.body, 'The form must remain available without a readiness request');
     const payload=JSON.parse(options.body);requests.push(payload);
     return settings.send?settings.send(payload,requests.length):{ok:true,json:async()=>({status:'accepted',reference:payload.requestId})};
   };
   vm.runInNewContext(source,{document,window,fetch,URL,URLSearchParams,AbortController,localStorage:{getItem:()=>settings.consent||'declined'}});
   await new Promise(resolve=>setImmediate(resolve));
   const button=elements.find(element=>element.tag==='button');
-  if(settings.manual)return {button,requests,events,style,values};
+  if(settings.manual)return {button,requests,events,style,values,navigations,manualButton:elements.filter(element=>element.tag==='button')[1],status:elements.filter(element=>element.tag==='p')[1]};
   await button.click();
   return requests[0];
 }
@@ -87,11 +87,35 @@ test('a failed delivery retries the same reference; accepted duplicates do not r
   await f.button.click();assert.equal(f.events.length,0);await f.button.click();assert.equal(f.requests[0].requestId,f.requests[1].requestId);assert.equal(f.events.length,1);
   await f.button.click();assert.equal(f.requests.length,2);f.style.selectedIndex=1;await f.button.click();assert.equal(f.requests.length,3);assert.notEqual(f.requests[1].requestId,f.requests[2].requestId);
 });
-test('disabled or invalid forms cannot post; concurrent clicks send once and consent controls analytics',async()=>{
-  for(const s of [{enabled:false},{valid:false}]) {const f=await submitInquiry('','',{...s,manual:true});if(f.button)await f.button.click();assert.equal(f.requests.length,0);}
+test('invalid forms cannot post; concurrent clicks send once and consent controls analytics',async()=>{
+  const invalid=await submitInquiry('','',{valid:false,manual:true});await invalid.button.click();assert.equal(invalid.requests.length,0);
   let finish;
   const f=await submitInquiry('','',{manual:true,send:b=>new Promise(resolve=>{finish=()=>resolve({ok:true,json:async()=>({status:'accepted',reference:b.requestId})});})});
   const first=f.button.click();await f.button.click();assert.equal(f.requests.length,1);finish();await first;assert.equal(f.events.length,0);
+});
+test('unavailable backend keeps the submit button and all details available for retry', async () => {
+  const f=await submitInquiry('zh-cn','',{manual:true,send:async (body,n)=>n===1
+    ? {ok:false,status:503,json:async()=>({enabled:false})}
+    : {ok:true,status:202,json:async()=>({status:'accepted',reference:body.requestId,notification:'pending'})}});
+  await f.button.click();
+  assert.equal(f.button.disabled,false);
+  assert.match(f.status.textContent,/暂未确认/);
+  await f.button.click();
+  assert.equal(f.requests[0].requestId,f.requests[1].requestId);
+  assert.match(f.status.textContent,/询盘已收到/);
+});
+test('direct email opens only a draft, with the message, SKU and localized product URL in the body', async () => {
+  for (const prefix of ['', 'fr', 'es', 'pt', 'ru', 'zh-cn']) {
+    const f=await submitInquiry(prefix,'/products/test-bra/',{manual:true});
+    await f.manualButton.click();
+    const email = new URL(f.navigations[0]);
+    assert.equal(email.pathname,'kevin@glorystarwears.com');
+    const body=email.searchParams.get('body');
+    assert.match(body,/Please quote this selected style/);
+    assert.match(body,/sku: SP-test/);
+    assert.ok(body.includes(`https://glorystarwearing.com/${prefix ? prefix+'/' : ''}products/test-bra/`));
+    assert.equal(f.requests.length,0);
+  }
 });
 test('an incorrect receipt never reports a submitted inquiry and leaves the form available to retry',async()=>{
   const f=await submitInquiry('','',{manual:true,consent:'accepted',send:async()=>({ok:true,json:async()=>({status:'accepted',reference:'wrong'})})});await f.button.click();

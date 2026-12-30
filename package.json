@@ -4,6 +4,9 @@
   "private": true,
   "packageManager": "npm@10.9.8",
   "scripts": {
+    "inquiry:stage": "node scripts/stage-inquiry-release.mjs",
+    "inquiry:test": "node --test scripts/*inquiry*.test.mjs scripts/cloudflare-worker.test.mjs",
+    "inquiry:browser": "node scripts/smoke-inquiry-browser.mjs",
     "cloudflare:prepare": "node scripts/prepare-cloudflare.mjs",
     "cloudflare:deploy": "wrangler deploy --config wrangler.jsonc",
     "cache-core": "node scripts/cache-release-slice.mjs core",
