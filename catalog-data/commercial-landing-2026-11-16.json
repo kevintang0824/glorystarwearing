@@ -1,0 +1,212 @@
+{
+  "date": "2026-11-16",
+  "pages": {
+    "private-label-activewear": {
+      "category": "private-label-activewear",
+      "form_name": "private_label_landing",
+      "title": "Private Label Activewear Manufacturer | Styles & Branding",
+      "description": "Build a private-label activewear collection. Compare garment references, logo and label options, sample requirements and a quote matched to your project.",
+      "h1": "Private-label activewear for your brand",
+      "eyebrow": "Leggings · Sports bras · Workout sets",
+      "lead": "Build a collection from selected garments or your own design. Start with leggings, sports bras or workout sets, then confirm fabric, fit, your logo, labels and packaging in a project-specific quote.",
+      "facts": [
+        [
+          "Starting point",
+          "Selected styles or your design"
+        ],
+        [
+          "Branding scope",
+          "Logo, labels & packaging"
+        ]
+      ],
+      "scope": "Confirm garment MOQ, branding setup and sample charges per style. A mixed collection needs a quantity split for each garment.",
+      "ids": [
+        "59338",
+        "59231",
+        "59311"
+      ],
+      "hero": "59311",
+      "intro": "Choose a garment direction before discussing labels and packaging. These are separate catalog styles, not a coordinated set or a live stock offer. List additional SKUs in your brief for a mixed collection.",
+      "form_title": "Plan your private-label collection",
+      "form_text": "Start with your name, email and collection idea. A product reference is useful; you can also begin with your own design.",
+      "brief_placeholder": "Products or SKUs, quantities per style, logo/label needs, destination and questions…",
+      "extra_label": "Branding requirements (optional)",
+      "extra_placeholder": "Logo placement, labels, hangtags or packaging",
+      "checks": [
+        "Garment price and minimum quantity per style and color.",
+        "Logo method, artwork, labels, packaging and setup charges.",
+        "Sample scope, approval criteria and delivery destination."
+      ],
+      "route2": [
+        "custom-design",
+        "Develop my own design"
+      ]
+    },
+    "sports-bra-manufacturer": {
+      "category": "sports-bras",
+      "form_name": "sports_bra_landing",
+      "title": "Sports Bra Manufacturer | Private Label, Fit & Samples",
+      "description": "Source private-label sports bras. Compare fabrics and removable-pad styles; specify cups, straps and fit checks, then request a quote for your brand.",
+      "h1": "Sports bras for your activewear brand",
+      "eyebrow": "Custom & private-label sports bra projects",
+      "lead": "Choose a catalog reference or share your design. Define the wearer, activity, cup construction, straps and underband, then review fit and branding on a sample before bulk approval.",
+      "facts": [
+        [
+          "Fit brief",
+          "Coverage, cups & straps"
+        ],
+        [
+          "Branding",
+          "Logo & label review"
+        ]
+      ],
+      "scope": "Support levels and performance claims need sample or test evidence. Confirm MOQ, sample charges and timing for the selected style.",
+      "ids": [
+        "59231",
+        "59219",
+        "59046"
+      ],
+      "hero": "59231",
+      "intro": "Compare the listed fabric, cup construction and size range. Catalog composition does not establish support level or performance; confirm the intended activity and fit on a sample.",
+      "form_title": "Brief your sports bra project",
+      "form_text": "Share the style and fit questions you need to resolve. Name, email and requirements are the only required fields.",
+      "brief_placeholder": "Style or sketch, wearer/activity, cup or strap needs, sizes, quantities and destination…",
+      "extra_label": "Activity / coverage target (optional)",
+      "extra_placeholder": "Intended activity, coverage or support requirement to evaluate",
+      "checks": [
+        "MOQ, material, color options and size chart for the SKU.",
+        "Cup, strap and underband details plus sample fit checks.",
+        "Branding feasibility, charges and the proposed approval process."
+      ],
+      "route2": [
+        "sample-evaluation",
+        "Review a sports bra sample"
+      ]
+    },
+    "gym-wear-manufacturer": {
+      "category": "gym-wear",
+      "form_name": "gym_wear_landing",
+      "title": "Gym Wear Manufacturer | Custom Tops, Shorts & Layers",
+      "description": "Build a private-label gym wear range. Compare tops, shorts and layers; confirm fabric, fit, branding and quantities per style, then request a collection quote.",
+      "h1": "Build a gym wear range for your brand",
+      "eyebrow": "Custom fitness clothing · Selected styles & development",
+      "lead": "Plan tops, shorts and layers for the way your customers train. Compare each garment’s fabric and fit, then coordinate colors, branding and quantities in one collection brief.",
+      "facts": [
+        [
+          "Collection scope",
+          "Tops, shorts & layers"
+        ],
+        [
+          "Compare per style",
+          "Fabric, fit & quantities"
+        ]
+      ],
+      "scope": "Each garment has its own specification. Confirm minimums, sample charges and the bulk schedule per style rather than assuming one collection-wide minimum.",
+      "ids": [
+        "59273",
+        "58920",
+        "58787"
+      ],
+      "hero": "58920",
+      "intro": "Build a shortlist by product role: training top, shorts and a layer. These separate catalog references have different materials; confirm each style before coordinating colors or branding.",
+      "form_title": "Quote your gym wear collection",
+      "form_text": "List the garments, quantities and decisions you need help with. Begin with three required details and add the rest when known.",
+      "brief_placeholder": "Tops, shorts or layers; SKUs and quantity split; fit/branding changes; destination…",
+      "extra_label": "Training use / garment mix (optional)",
+      "extra_placeholder": "Intended activity and the garment types in your range",
+      "checks": [
+        "Price and MOQ separately for each garment and color split.",
+        "Fit, fabric and shared branding details across the range.",
+        "Sample priorities, packing requirements and delivery scope."
+      ],
+      "route2": [
+        "replace-supplier",
+        "Review a supplier change"
+      ]
+    },
+    "yoga-wear-manufacturer": {
+      "category": "yoga-wear",
+      "form_name": "yoga_wear_landing",
+      "title": "Yoga Wear Manufacturer | Private Label, Fit & Samples",
+      "description": "Source private-label yoga wear. Compare leggings, bras and sets; define movement, coverage and fit checks, then request samples and a quote for your brand.",
+      "h1": "Yoga wear for your brand’s next collection",
+      "eyebrow": "Private-label yoga clothing · Styles & sample review",
+      "lead": "Start with leggings, bras or a coordinated set. Define how your customers move, the coverage they need and the fit you want, then review fabric, branding and samples for your yoga line.",
+      "facts": [
+        [
+          "Collection scope",
+          "Leggings, bras & sets"
+        ],
+        [
+          "Sample priorities",
+          "Movement, coverage & fit"
+        ]
+      ],
+      "scope": "Confirm MOQ, sample charges and timing for each selected style. Coverage, support and other performance claims need sample or test evidence.",
+      "ids": [
+        "59243",
+        "59231",
+        "59311"
+      ],
+      "hero": "59243",
+      "intro": "Compare a leggings style, a bra and a set reference. These are separate catalog entries; the leggings and bra shown here are not an approved matching pair. Confirm fabric, fit and color together before planning a collection.",
+      "form_title": "Brief your yoga wear collection",
+      "form_text": "Tell us what you want to make and which fit or sample questions matter. Only your name, email and requirements are required.",
+      "brief_placeholder": "Garments or SKUs, intended movements, coverage/fit priorities, quantities and destination…",
+      "extra_label": "Movement / fit priorities (optional)",
+      "extra_placeholder": "Waistband, inseam, coverage during poses, bra fit or hand feel",
+      "checks": [
+        "Price and MOQ by garment, color and size split.",
+        "Sample checks for intended movement, fit and fabric coverage.",
+        "Logo, labels, sample charges and the delivery scope."
+      ],
+      "route2": [
+        "sample-evaluation",
+        "Plan a yoga sample review"
+      ],
+      "catalog_title": "Choose references for your yoga collection"
+    },
+    "activewear-sets-manufacturer": {
+      "category": "activewear-sets",
+      "form_name": "activewear_sets_landing",
+      "title": "Activewear Sets Manufacturer | Private Label & Sizing",
+      "description": "Source private-label workout sets. Compare fabric options, confirm top/bottom sizing, quantities in complete sets and packaging, then request a quote.",
+      "h1": "Private-label workout sets for your brand",
+      "eyebrow": "Coordinated activewear · Complete-set quotation",
+      "lead": "Compare workout set references, then confirm every included garment, the top and bottom sizes, colors and branding. Build one brief that makes the complete-set price and sample approval clear.",
+      "facts": [
+        [
+          "Order unit",
+          "Complete sets or separate pieces"
+        ],
+        [
+          "Pairing brief",
+          "Top / bottom sizes & colors"
+        ]
+      ],
+      "scope": "Confirm minimums, price units and sample charges for the selected set. Different materials and colors need to be reviewed together; a shared color name does not confirm a match.",
+      "ids": [
+        "59311",
+        "59290",
+        "58764"
+      ],
+      "hero": "59311",
+      "intro": "Compare three catalog set references with different listed materials. Confirm the included garments, measurements and variations for each SKU. Catalog size ranges do not confirm that mixed top/bottom sizes are available.",
+      "form_title": "Request a workout set quote",
+      "form_text": "Start with your name, email and requirements. Add the quantity unit and top/bottom pairing when known so the quotation describes the same order you have in mind.",
+      "brief_placeholder": "Set SKU or design, included pieces, number of complete sets, color/size split, branding and destination…",
+      "extra_label": "Top / bottom sizing (optional)",
+      "extra_placeholder": "e.g. top M / bottom L; confirm whether mixed sizes are possible",
+      "checks": [
+        "Exactly which garments and quantity unit the price includes.",
+        "MOQ, color references and available top/bottom size pairings.",
+        "Complete-set sample, logo/labels, packing and separate charges."
+      ],
+      "route2": [
+        "custom-design",
+        "Develop a custom workout set"
+      ],
+      "catalog_title": "Compare private-label workout set references"
+    }
+  }
+}

@@ -3,7 +3,8 @@ import fs from 'node:fs';
 // Complete, reviewed locale documents bypass the legacy phrase translator.
 // Register only intentional editorial updates and their actual revision dates.
 const pages = new Map([
-  ['fr/custom-leggings-manufacturer/index.html', '2026-10-30'],
+  ['fr/custom-leggings-manufacturer/index.html', '2026-12-01'],
+  ['fr/sports-bra-manufacturer/index.html', '2026-12-01'],
 ]);
 
 export function authoredEditorialPage(language, relative) {

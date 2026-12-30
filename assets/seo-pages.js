@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const analyticsAllowed = () => {
+    try { return window.localStorage.getItem("gsw_analytics_consent") === "accepted"; }
+    catch { return false; }
+  };
   const shellHeader = document.querySelector(".site-header:not(.site-header--catalog-showcase)");
   const shellNavigation = shellHeader?.querySelector(".nav-links");
   if (shellNavigation) shellHeader.classList.add("site-header--unified");
@@ -45,10 +49,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-analytics-event]").forEach((link) => {
     link.addEventListener("click", () => {
-      if (typeof window.gtag !== "function") return;
+      if (!analyticsAllowed() || typeof window.gtag !== "function") return;
       window.gtag("event", link.dataset.analyticsEvent, {
         method: link.dataset.analyticsMethod || undefined,
-        link_url: link.href,
+        // Never include a WhatsApp draft, email body or query string in analytics.
+        link_url: /^https?:$/.test(new URL(link.href).protocol)
+          ? new URL(link.href).origin + new URL(link.href).pathname
+          : new URL(link.href).protocol,
         link_text: link.textContent.replace(/\s+/g, " ").trim().slice(0, 100),
         page_path: window.location.pathname,
       });
@@ -58,15 +65,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const query = new URLSearchParams(window.location.search);
   const safeParam = (name, maximum) => (query.get(name) || "").replace(/\s+/g, " ").trim().slice(0, maximum);
   const interest = safeParam("interest", 80);
+  const requestedRoute = safeParam("route", 40);
   const productSku = safeParam("sku", 80);
   const productName = safeParam("product", 160);
   const requestedSource = safeParam("source", 220);
-  const productSource = /^\/products\/[a-z0-9-]+\/$/.test(requestedSource)
-    ? new URL(requestedSource, window.location.origin).href
+  const sourceMatch = requestedSource.match(/^\/(?:fr\/|es\/|pt\/|ru\/|zh-cn\/)?(products\/[a-z0-9-]+\/)$/);
+  const localePrefix = window.location.pathname.match(/^\/(fr|es|pt|ru|zh-cn)\//)?.[1];
+  const productSource = sourceMatch
+    ? new URL(`/${localePrefix ? localePrefix + '/' : ''}${sourceMatch[1]}`, window.location.origin).href
     : "";
   const interestField = document.querySelector('[data-field="interest"]');
   if (interestField && interest && [...interestField.options].some((option) => option.value === interest)) {
     interestField.value = interest;
+  }
+  const routeField = document.querySelector('[data-field="route"]');
+  if (routeField && [...routeField.options].some((option) => option.value === requestedRoute)) {
+    routeField.value = requestedRoute;
   }
 
   const productContext = document.querySelector("[data-product-context]");
@@ -80,6 +94,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.querySelectorAll("form[data-whatsapp-form]").forEach((form) => {
+    let started = false;
+    form.addEventListener("input", () => {
+      if (started || !analyticsAllowed() || typeof window.gtag !== "function") return;
+      started = true;
+      window.gtag("event", "quote_form_start", {
+        form_name: "request_quote", page_path: window.location.pathname,
+      });
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -110,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       lines.push("", `Inquiry page: ${window.location.href.split("?")[0]}`);
 
-      if (typeof window.gtag === "function") {
+      if (analyticsAllowed() && typeof window.gtag === "function") {
         // Opening a draft is not the same as sending an inquiry. Record the
         // channel action without inflating the confirmed-lead conversion.
         window.gtag("event", "whatsapp_draft_opened", {

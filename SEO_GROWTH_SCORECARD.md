@@ -1,5 +1,139 @@
 # Glory Star Wear SEO / AEO 增长记分卡
 
+## 2026-12-02 套装配码与询价
+
+套装页在上次 GSC 的 28 天窗口获得 10 次曝光和 1 次点击。本轮为该页加入配码示例和可下载 CSV，区分整套、单件、总量和每个颜色尺码组合的数量。运动内衣页可直达配码示例。
+
+已上线 Cloudflare 版本 `c85c43ba-451f-49e2-8867-584f10d7d3c6`。93 项发布前检查通过，两个页面、CSV 与 sitemap 在线校验一致。浏览器确认选款能带入 SKU，配码输入保留多行。测试确认两种草稿均保留这些行。IndexNow 接收两页的更新通知并返回 HTTP 200。
+
+## 2026-12-01 搜索表现与页面更新
+
+在 Google Search Console 网页搜索报告读取 2026-11-02 至 2026-11-29 的数据。网站共 393 次曝光、2 次点击，点击率 0.5%，平均排名 38.6。此窗口与 11 月 16 日记录重叠，只用来确定优化优先级。[Google Search Console](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aglorystarwearing.com)
+
+| 采购页 | 曝光 | 点击 | 这次更新 |
+|---|---:|---:|---|
+| `/custom-leggings-manufacturer/` | 78 | 0 | 增加瑜伽打底裤腰头规格、报价与口袋承重验样步骤 |
+| `/fr/custom-leggings-manufacturer/` | 42 | 0 | 增加法语腰头定制与试穿说明 |
+| `/fr/sports-bra-manufacturer/` | 21 | 0 | 重写法语报价和样品说明，询价表预填运动内衣品类 |
+| `/activewear-manufacturing-guides/` | 4 | 1 | 增加三篇现有样品检查文章与检查表下载入口 |
+
+站点查询 `private label leggings manufacturer`、`private label yoga leggings with custom waistband`、`legging personnalisé` 和 `brassière personnalisée` 分别有 28、16、34 和 20 次曝光。查询统计来自全站视图，页面统计来自网页视图。
+
+Cloudflare 版本 `9a72bc9c-5da7-4a3a-a529-11efc86b1c90` 已上线。93 项发布前检查通过，4 个页面和 2 份 sitemap 在线返回 200 并匹配发布文件。浏览器验证法语询价页预填 `Brassières de sport`。Google 和 Bing 的两份 sitemap 均显示成功，IndexNow 对本轮 4 个更新网址返回 HTTP 200。上线后的实际搜索表现待积累。
+
+## 2026-11-16 复查记录
+
+本次从已登录的 Google Search Console 读取；结构化记录见 `catalog-data/growth-baseline-2026-11-16.json`。以下 11 月 9 日记录保留为历史。
+
+| 指标 | 本次核验 | 范围 |
+|---|---:|---|
+| 网页搜索曝光 / 点击 | 239 / 0 | 2026-10-18 至 2026-11-14，28 天 |
+| CTR / 平均排名 | 0% / 18.9 | 同上；小样本不能锁定零点击原因 |
+| 已收录 / 未收录 | 2,116 / 7,124 | 索引报告更新至 2026-11-13；所有已知 URL |
+| 法语 / 英文 leggings 页曝光 | 34 / 20 | 同上 28 天，均 0 点击 |
+| 已抓取未索引 | 15 | 比上一份报告 43 项少；不直接归因为本轮优化 |
+| 404 验证 | 已开始 | 4 项，尚未验证通过 |
+| 站内邮件提交 | 未启用 | GET API 200、enabled:false；仍缺私密 SMTP_PASSWORD |
+| GA4 与 AI 独立引用 | 本轮未取得新数据 | 不用旧值或按钮事件代替真实询盘和推荐 |
+
+下一轮顺序：先完成企业邮箱实收验收；再按查询—页面—地区—设备检查英文/法语 leggings 的排名与搜索展示，评估标题、摘要和采购条款；补充 5–8 个重点商业页及关联 SKU 的真实资料；继续排查重点页面抓取与语言页质量；以原始产品资料、具来源的业务证据和独立引用支持 GEO；持续按有效询盘与合格线索回填评估。
+
+上份索引报告为 2,056 页，本次多 60 页；两个报告有更新延迟，不能把此变化直接认定为 11 月 9 日优化造成。两个 28 天搜索窗口重叠，也不能作为严格前后对照。
+
+## 2026-11-16 leggings 页面优化基线
+
+页面过滤后可见：英文页 20 次曝光、0 点击、平均排名 66.2；法语页 34 次曝光、0 点击、平均排名 27.3。英文主查询 `private label leggings manufacturer` 为 11 次曝光、平均排名 82.8；法语主查询 `legging personnalisé` 为 29 次曝光、平均排名 25.6。查询明细不完整，不能求和代替页面汇总。零点击受小样本和排名影响，不能仅归因为标题。
+
+本轮交付：标题与摘要强调采购意图、MOQ 和样品；首屏展示已确认的现有款 5 件起订、7 个工作日打样及适用范围；3 个实际 SKU 的图文规格和就地选款；本页 3 必填项询价表、可选数量与项目类型；WhatsApp/邮件客户端草稿；英文和法语 FAQ 与 ItemList 保持可见内容一致。
+
+上线验收：部署 `dpl_HVdd6euQJySKNm7nU5VAfjtAoAtF` 已 READY 并绑定正式域名；92 项发布前检查、27 项构建检查通过，6,156 个发布包规范页面通过核验。正式站 1,026 个英文规范页面通过检查（首次 1,022 页成功，4 页网络失败后逐一复查状态、canonical、索引指令和企业身份均通过）；英文和法语目标页的元数据、JSON-LD、表单控件、SKU 按钮和新静态资产均验证一致。Cloudflare 对直接邮箱链接做混淆，因此不把完整 HTML 字节差异误判为旧页面。
+
+Google 已接受两页的重新索引请求；请求前两页均已收录，不能计作新增收录。IndexNow 接收 1 个英文变更 URL（HTTP 200）。正式法语页已实测 SKU 59243 自动进入本页表单、现有款路径预选；390 px 双语预览无横向溢出。截图及日志在 `../optimization-proof-2026-11-16/`。浏览器验收访问和点击属于操作员 QA，不计为客户增长。当前没有上线后的 CTR 提升或新增合格询盘证据。
+
+衡量：逐页追踪 `quote_start_click` → `quote_form_start` → `whatsapp_draft_opened` / `email_draft_opened`，最终以企业邮箱/WhatsApp 实际收到并人工确认的询盘为准。草稿打开只算渠道动作。表单值不进入这些事件。当前页均未启用服务器邮件发送；邮件按钮打开访客自己的邮件客户端。
+
+复盘：记录上线日期与 Google 抓取时间，累积 14–28 个完整的上线后数据日，再按页面、查询、地区、设备、排名区间对比。样本不足时延长观察；Google 可能重写标题和摘要，先核对实际展示，不用短期波动宣称提升。
+
+## 2026-11-16 三个英文商业页优化
+
+| 页面 | 曝光 / 点击 | 平均排名 | 已显示的查询示例 |
+|---|---:|---:|---|
+| Private label activewear | 4 / 0 | 35.0 | private label active tags：3 次曝光，38.7 位 |
+| Sports bra | 3 / 0 | 51.0 | generic brand sports bra manufacturer：2 次曝光，50.0 位 |
+| Gym wear | 6 / 0 | 29.8 | gymwear manufacturer：3 次曝光，53.3 位 |
+
+范围均为 2026-10-18 至 2026-11-14，已登录 GSC 按精确页面过滤。查询行不完整，不以其求和代替页面总数；小样本和偏后的排名不支持把零点击单独归因为标题。
+
+本轮内容分工：Private label 页先展示服装系列、leggings / sports bra / workout set 实际参考和品牌定制范围，降低标签配件示例占据首屏造成的意图偏差；sports bra 强调罩杯、肩带、下围和样品验收；gym wear 强调上装、短裤、外套与分款面料、数量及报价。三个页面各自新增 3 必填项本页询价表、SKU 自动预选、可选专业需求字段和 WhatsApp/邮件客户端草稿。没有把 leggings 的 5 件起订或 7 天打样扩展到这些类别。
+
+上线验收：部署 `dpl_5ZKiDKuuqGchKSm8o6yPVvf59Dhv` 已 READY 并绑定正式域名；93 项发布前检查、27 项构建检查通过，6,156 个英文和语言版规范页面通过发布包核验。正式站 1,026 个英文规范页面与 21 条旧路径跳转规则全部通过，三个目标页的标题/摘要、JSON-LD、表单控件、SKU 操作和新资源版本与源码一致。Cloudflare 邮箱混淆作为预期转换处理。
+
+正式浏览器验收：private label 页 59311 / selected-styles；sports bra 页 59219 / sample-evaluation；gym wear 页 58920 / replace-supplier 均预选正确。三类表单只要求 3 项输入，其余信息可选；390 px 宽度无横向溢出。验收访问和点击属于操作员 QA，不计为真实客户增长。IndexNow 已接受 3 个变更网址，HTTP 200 代表接收。
+
+Google 检查确认三个 URL 原本均已收录。Private label 和 sports bra 的更新重抓请求已被接受；gym wear 请求因当日配额已满未被受理，不记为已提交。两项接收不代表新增收录、重新抓取完成或排名提升。结果截图保存在 `../optimization-proof-2026-11-16/google-*-request.jpg`。上线后尚无 CTR 或有效询盘增长证据，需累积完整数据再评估。
+
+统计按 `private_label_landing`、`sports_bra_landing`、`gym_wear_landing` 分开，继续使用 `quote_start_click`、`quote_form_start`、`whatsapp_draft_opened` 和 `email_draft_opened`。事件不带表单答案，草稿不作为送达询盘。服务器自动邮件仍未启用。
+
+## 2026-11-16 Yoga wear / activewear sets 英文商业页优化
+
+Search Console 网页搜索精确规范页面过滤，2026-10-18 至 2026-11-14：yoga wear 0 曝光 / 0 点击，无可计算的 CTR 或平均排名；activewear sets 4 曝光 / 0 点击 / 平均排名 15.0。两页均未显示查询行。不能把极小样本的零点击单独归因为标题，也不能把 yoga 页无曝光解释成未收录。
+
+实施内容：yoga 页聚焦动作、覆盖度、版型与样品评审，真实参考 59243 / 59231 / 59311；sets 页聚焦完整套装、数量单位、上下装尺码与配色，真实参考 59311 / 59290 / 58764。两页各提供 3 必填项本页询价表、SKU 自动预选和 WhatsApp/邮件客户端草稿。套装可选数量单位（整套、单件、混合）和尺码配对；草稿保留这些信息。没有扩展 leggings 类别的 MOQ 或打样承诺。
+
+统计分别使用 `yoga_wear_landing` 与 `activewear_sets_landing`；继续以实际收到并人工确认的询盘衡量结果。草稿打开不计送达，表单答案不进入事件。服务器自动邮件仍未启用。
+
+发布前 Google URL 检查：yoga wear 为“已发现 - 尚未编入索引”，没有上次抓取时间；已关联主 sitemap 和五个语言版引荐页面。Activewear sets 已收录。两种状态分开记录，不以曝光数据推断索引情况。93 项发布前检查通过；两页 390px 无横向溢出、SKU/项目路径预选和非法邮箱拦截均验证。2026-11-17 正式上线：Vercel `dpl_GLuZijunXjZgjNmv1tEcrAM6cT1Y` READY 并绑定正式域名。27 项构建后检查通过；线上 1,026 个英文规范页面、企业身份一致性 1,026/1,026 和 21 条旧网址跳转全部通过。两目标页的标题/摘要、canonical、JSON-LD、表单与 SKU 操作和当前共享资源与源码一致。首次上传前网络请求失败，部署清单确认未创建新部署；同一已验证构建的重试成功。
+
+Google 上线后实际网址测试（界面显示 2026-11-17 09:44）确认 yoga 页“网址可编入 Google 索引”；它当前仍为“已发现 - 尚未编入索引”。本次请求因每日配额已满未受理；已确认配额用尽后未重复提交套装页。IndexNow 接收两页更新（HTTP 200），不能写成 Google 已收录。正式浏览器验证 yoga 的 59243 / sample-evaluation，以及 sets 的 58764 / custom-design / complete-sets，均保留正确。截图及日志位于 `../optimization-proof-2026-11-16/`，上线跨日至 11 月 17 日。当前没有上线后 CTR 或有效询盘增长证据。
+
+## 2026-11-17 询盘自动邮件接入
+
+统一邮件入口覆盖主页、联系页、报价页与语言版本，以及 5 个英文商业页和英法 leggings 页。保留 WhatsApp 和邮件客户端草稿；自动邮件发送至固定收件人 `kevin@glorystarwears.com`，访客邮箱仅用于 Reply-To。邮件带 SKU、数量、套装单位、专业需求、语言与规范来源页面。只有 SMTP 接受收件人后返回询盘编号；错误保留原表单并可按同一编号重试。日志只有编号、时间、状态及白名单错误码，不含表单答案或凭据。首次显示按钮前进行 SMTP 鉴权探测；配置未就绪时保留现有渠道。
+
+13 项邮件客户端/服务器测试与 93 项发布前检查通过。390px 模拟服务验收：失败 → 原编号重试 → 接收，重复成功点击没有第三次 POST，WhatsApp 一直可用。此为模拟验收，不计真实客户询盘或实际邮件送达。
+
+配置待核验：Vercel 实时环境清单及已登录控制台仍未显示 `SMTP_PASSWORD`。已为用户准备 Secret / Production 输入表单；密码需私密填写并保存。实际 SMTP 发信与收件箱验收尚未完成。详细状态见 `catalog-data/inquiry-delivery-2026-11-17.json`。
+
+上线验收：部署 `dpl_73xrbyEmcioEKRALJapWWLnpXWU9` 已 READY 并绑定正式域名；27 项构建后检查通过，25 个重点/语言版表单页的新邮件脚本及 WhatsApp 入口通过核验。线上 1,026 个英文规范页面、企业身份一致性和 21 条旧网址跳转全部通过。`INQUIRY_EMAIL_ENABLED` 已为新部署设置为 true，实际公开可用性还受 SMTP 参数及鉴权探测控制。当前 Production 元数据仍无 `SMTP_PASSWORD`，正式接口返回 `enabled:false`。尚未发送真实测试邮件，也未确认收件箱送达；不能写作闭环已打通。用户的私密输入页面已预填 Secret / Production / SMTP_PASSWORD 并保留。
+
+同日继续验收：用户再次确认保存后，重新部署为 `dpl_75GDPUFRrSmexVaBK8HS2Hk4ztRi`，正式域名 READY。25 个表单/语言版页面与共享邮件资源检查通过，但 GET 仍返回 `enabled:false`；有效的正式询盘接口测试（编号 `243d07fa-3c91-4d29-a68b-a1c2e67509d2`）返回 HTTP 503 / `email_unavailable`，服务器没有调用 SMTP 发送。项目 Production 元数据仍无 `SMTP_PASSWORD`；团队无可关联共享变量，另一个服装项目 `glorystarwear` 也无邮件变量。当前可见浏览器已从旧 localhost 预览切到正确 Vercel 私密表单，Key 已预填、Value 仅按布尔值确认为空。等待真实私密保存，未将测试失败写成发信成功。
+
+## 最新核验：2026-11-09
+
+以下来自本次已登录 Google 官方后台；下方 8–9 月表格保留为历史记录，不代表当前状态。原始结构化基线见 `catalog-data/growth-baseline-2026-11-09.json`。
+
+| 指标 | 当前可核验值 | 日期与范围 |
+|---|---:|---|
+| Google 网页搜索曝光 | 236 | 2026-10-11 至 2026-11-07 |
+| Google 网页搜索点击 | 3 | 同上；不是非品牌点击汇总 |
+| CTR / 平均排名 | 1.3% / 20.4 | 同上 |
+| 已收录 / 未收录 | 2,056 / 7,183 | 后续复查报告更新至 2026-11-06；全域含语言页和参数地址 |
+| 主站 / 多语言站点地图 | 成功 / 成功 | 发现 1,026 / 5,130 URL；不等于收录数量 |
+| Google 生成式 AI 功能曝光 | 13 | Beta 报告，同上 28 天；不等于品牌推荐或询盘 |
+| 当前域名 GA4 统计 | 新数据流已实测接收浏览与询价入口点击 | 新流 16301499650 / G-G2KNP547HS；验收访问不算客户增长 |
+| 真实有效 B2B 询盘 | 待业务确认 | 不以 WhatsApp 草稿或按钮点击代替 |
+
+优先机会：英文 leggings 页 26 次曝光 / 0 点击；法文 leggings 页 25 次曝光 / 0 点击。两个页面与报价页优先优化。2,314 个“适当规范标记的备用页”不能直接认定为故障；3 个 403 样本均为旧的本地化 `/wp-json/` 接口，不能据此宣称产品页被封禁。
+
+后续排查（同日第二批）：Google 索引报告更新至 11 月 6 日，未收录包含 3,056 个正确规范备用页、4,070 个已发现待索引、43 个已抓取待索引、4 个 404、5 个 403 和 5 个重定向。43 个已抓取样本中，29 个为多语言产品、13 个为询价/目录参数变体、1 个为英文产品 56859；完整样本见 `catalog-data/gsc-crawled-examples-2026-11-09.json`。同日单页检查确认 56859 在本轮上线前已经收录，上次抓取 11 月 7 日 04:19:09，Google 选择的 canonical 与站点一致；批量排除报告存在滞后。新版报告与旧版更新时间不同，不把数量变化归因于本次上线。
+
+4 个 404 样本为 `/pt/blog/`、`/fr/blog/`、`/ru/blog/` 及旧俄语袜子链接。旧产品链接已实测 308 到现行同语言产品页；5 个语言博客入口本轮统一转至同语言采购指南。5 个 403 样本均为旧 WordPress 接口，不开放管理接口来消除索引提示。
+
+产品摘要报告（11 月 8 日）显示 18 项缺少 offers / review / aggregateRating。现有询价型目录没有可验证的公开售价或评价，保留真实 Product 信息，不伪造价格、评论或评分；这影响产品富媒体结果资格，不能等同于网页未收录。依据：[Google 产品摘要规范](https://developers.google.com/search/docs/appearance/structured-data/product-snippet)。
+
+本次新增统计口径：`quote_start_click` 为商业页点击询价入口，`buyer_brief_download` 为清单下载点击，`quote_form_start` 为同意统计后首次填写表单；三者均不计作已送达或合格询盘。WhatsApp 仍使用 `whatsapp_draft_opened`。
+
+本次上线验收：91 项发布前检查、26 项构建检查通过；6,156 个英文/多语言规范页面在发布包中验证，正式站点 1,026 个英文规范页面全部通过抓取与一致性检查。英文和法文 leggings 页原已收录，11 月 9 日更新后的重新索引请求均被 Google 接受；IndexNow 接收 9 个变更网址。请求接收不等于重新收录、排名提升或获得 AI 推荐。
+
+第二批上线验收：91 项发布前检查、27 项构建检查通过；6,156 个规范页面增加内部页面链接检查，线上 1,026 个英文规范页面及 21 条旧路径跳转规则全部通过。5 个语言博客入口已修复；产品 56859 的新内容与商业页内链上线；多语言产品询价来源及 GA 同意状态修复已发布。部署：`glorystarwearing-qth1x2aid-glorystarpack-s-projects.vercel.app`。
+
+Google 的 404 修复验证已于 11 月 9 日重新开始，4 项待定、0 项失败，尚未获得验证通过结果。产品 56859 的手动重抓请求因当日配额耗尽未被接受，不能记为已提交；IndexNow 已接受该变更 URL（HTTP 200），不等于已重新收录或排名提升。
+
+邮件接口已部署但保持关闭，避免未配置时向买家显示可提交。Vercel 已预填 SMTP_HOST / SMTP_PORT / SMTP_USER 及关闭开关；待私密 SMTP_PASSWORD 与目标邮箱实际收件验收。WhatsApp 和直接邮件入口继续使用。
+
+---
+
+
 更新时间：2026-08-30
 站点：https://glorystarwearing.com/
 记录规则：`0` 只表示数据源确认数值为零；未部署、未连接或尚未采集统一写 `待验证`，不得用零代替。

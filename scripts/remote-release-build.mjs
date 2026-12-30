@@ -27,7 +27,7 @@ const copySiteSource = () => {
   fs.rmSync(publicRoot, { recursive: true, force: true });
   fs.mkdirSync(publicRoot, { recursive: true });
   const excludedRoots = new Set([
-    ".catalog-build", ".git", ".turbo", ".vercel", ".wrangler", "catalog-data", "products", "public", "scripts",
+    ".catalog-build", ".git", ".turbo", ".vercel", ".wrangler", "catalog-data", "products", "public", "scripts", "api", "server", "node_modules",
   ]);
   const excludedFiles = [
     /^\.env/i,
@@ -36,6 +36,8 @@ const copySiteSource = () => {
     /^package(?:-lock)?\.json$/i,
     /^turbo\.json$/i,
     /^vercel\.json$/i,
+    /^wrangler(?:-www)?\.jsonc$/i,
+    /^CLOUDFLARE_.*\.md$/i,
     /^SEO_.*\.md$/i,
     /^AGENTS\.md$/i,
     /^_url_map\.json$/i,

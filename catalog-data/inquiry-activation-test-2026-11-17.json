@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-17",
+  "test": "Production inquiry endpoint with valid form-equivalent fields; not a customer inquiry",
+  "recipient": "kevin@glorystarwears.com",
+  "requestId": "243d07fa-3c91-4d29-a68b-a1c2e67509d2",
+  "http_status": 503,
+  "result": {
+    "error": "email_unavailable"
+  }
+}

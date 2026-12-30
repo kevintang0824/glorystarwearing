@@ -1,0 +1,275 @@
+{
+  "captured_on": "2026-11-09",
+  "timezone": "Asia/Shanghai",
+  "site": "https://glorystarwearing.com/",
+  "source": "Read directly from authenticated Google Search Console UI; account-scoped Windsor reads blocked by account quota.",
+  "search_console": {
+    "property": "sc-domain:glorystarwearing.com",
+    "search_type": "web",
+    "period_start": "2026-10-11",
+    "period_end": "2026-11-07",
+    "clicks": 3,
+    "impressions": 236,
+    "ctr_display": "1.3%",
+    "average_position": 20.4,
+    "index_report_updated_on": "2026-10-23",
+    "indexed": 1909,
+    "not_indexed": 2592,
+    "index_exclusions": {
+      "alternate_with_proper_canonical": 2314,
+      "redirect": 4,
+      "http_403": 3,
+      "discovered_not_indexed": 260,
+      "crawled_not_indexed": 10,
+      "http_404": 1
+    },
+    "http_403_examples": [
+      "/es/wp-json/",
+      "/fr/wp-json/",
+      "/pt/wp-json/"
+    ],
+    "sitemaps": [
+      {
+        "path": "/sitemap.xml",
+        "status": "success",
+        "discovered": 1026,
+        "last_read": "2026-11-09"
+      },
+      {
+        "path": "/sitemap-multilingual.xml",
+        "status": "success",
+        "discovered": 5130,
+        "last_read": "2026-11-03"
+      }
+    ],
+    "query_examples": [
+      {
+        "query": "legging personnalisé",
+        "clicks": 0,
+        "impressions": 24
+      },
+      {
+        "query": "private label leggings manufacturer",
+        "clicks": 0,
+        "impressions": 13
+      },
+      {
+        "query": "private label custom leggings",
+        "clicks": 0,
+        "impressions": 3
+      },
+      {
+        "query": "gymwear manufacturer",
+        "clicks": 0,
+        "impressions": 3
+      }
+    ],
+    "priority_pages": [
+      {
+        "path": "/custom-leggings-manufacturer/",
+        "clicks": 0,
+        "impressions": 26
+      },
+      {
+        "path": "/fr/custom-leggings-manufacturer/",
+        "clicks": 0,
+        "impressions": 25
+      },
+      {
+        "path": "/request-a-quote/",
+        "clicks": 1,
+        "impressions": 7
+      }
+    ],
+    "notes": [
+      "Index totals cover all known URLs and include locales; they are not the English sitemap URL count.",
+      "Index report is delayed to October 23.",
+      "Query examples are incomplete and do not establish non-brand totals.",
+      "Alternate canonical and redirect exclusions may be intentional; do not bulk noindex."
+    ]
+  },
+  "google_ai_search": {
+    "report": "Google Search generative AI features performance (Beta)",
+    "period_start": "2026-10-11",
+    "period_end": "2026-11-07",
+    "impressions": 13,
+    "clicks": null,
+    "notes": [
+      "Report displays impressions only. Do not interpret this as confirmed supplier recommendations, ChatGPT visibility or conversions.",
+      "Page rows are not summed into site totals."
+    ]
+  },
+  "ga4": {
+    "property_id": "548811252",
+    "property_name": "Glorystarwear",
+    "existing_web_stream_id": "15389211797",
+    "existing_web_stream_url": "https://glorystarwears.com",
+    "existing_measurement_id": "G-3QHK9TGCHQ",
+    "target_site_baseline_status": "Dedicated stream deployed and verified in GA4 realtime; QA visits are not organic growth or customer inquiries.",
+    "target_site_users": null,
+    "target_site_leads": null,
+    "target_web_stream_id": "16301499650",
+    "target_web_stream_url": "https://glorystarwearing.com",
+    "target_measurement_id": "G-G2KNP547HS",
+    "target_stream_created_on": "2026-11-09",
+    "enhanced_measurement_disabled": [
+      "outbound_click",
+      "site_search",
+      "form_interactions"
+    ],
+    "reporting_filter_required": {
+      "streamId": "16301499650",
+      "hostName": "glorystarwearing.com"
+    },
+    "verification": {
+      "observed_page_titles": [
+        "Private Label Leggings Manufacturer | Glory Star Wear",
+        "Request a Custom Activewear Quote | Glory Star Wear"
+      ],
+      "observed_events": [
+        "page_view",
+        "first_visit",
+        "session_start",
+        "quote_start_click"
+      ],
+      "activity": "Operator QA only on 2026-11-09; not customer inquiries",
+      "saved_standard_report_comparison": "Glory Star Wear — glorystarwearing.com (hostname contains glorystarwearing.com); unavailable for realtime reports"
+    }
+  },
+  "inquiries": {
+    "confirmed_b2b_leads": null,
+    "delivery_status": "SMTP adapter implemented, disabled until private SMTP credentials and inbox verification are complete",
+    "formspree_status": "login required",
+    "recipient": "kevin@glorystarwears.com",
+    "whatsapp_retained": true,
+    "mail_provider_evidence": "Public MX points to hzmx01.xmail.ntesmail.com and hzmx02.xmail.ntesmail.com; inferred NetEase enterprise mail",
+    "storage": "Corporate mailbox after successful email delivery; no separate durable CRM/database configured",
+    "verification": "5 backend tests passed; local UI mock validated failure retention and accepted reference; actual mailbox delivery not tested",
+    "smtp_project_configuration": {
+      "host": "smtp.qiye.163.com",
+      "port": 465,
+      "user": "kevin@glorystarwears.com",
+      "enabled": false,
+      "remaining": "Private SMTP_PASSWORD client authorization code and confirmed inbox receipt; validate provider host before activation"
+    }
+  },
+  "publication": {
+    "date": "2026-11-09",
+    "status": "live",
+    "deployment": "https://glorystarwearing-di8ncrikr-glorystarpack-s-projects.vercel.app",
+    "production_site": "https://glorystarwearing.com",
+    "predeploy_checks": 91,
+    "postbuild_checks": 26,
+    "local_canonical_pages_verified": 6156,
+    "production_english_pages_verified": 1026,
+    "production_french_leggings_http": 200,
+    "google_reindex_requests_accepted": [
+      "https://glorystarwearing.com/custom-leggings-manufacturer/",
+      "https://glorystarwearing.com/fr/custom-leggings-manufacturer/"
+    ],
+    "google_inspection_before_requests": "Both pages already indexed; accepted requests do not prove the revised content has been indexed.",
+    "indexnow_urls_accepted": 9,
+    "indexnow_http_status": 200,
+    "inquiry_endpoint": "GET /api/inquiry/ returns 200, no-store, enabled:false",
+    "pending_review": [
+      "Cloudflare injects a Google-Extended Disallow group while source robots.txt also includes Allow. Review effective combined rules; the prior audit warning alone does not prove retrieval is blocked."
+    ]
+  },
+  "follow_up_index_audit": {
+    "captured_on": "2026-11-09",
+    "report_updated_on": "2026-11-06",
+    "indexed": 2056,
+    "not_indexed": 7183,
+    "index_exclusions": {
+      "alternate_with_proper_canonical": 3056,
+      "redirect": 5,
+      "http_403": 5,
+      "discovered_not_indexed": 4070,
+      "crawled_not_indexed": 43,
+      "http_404": 4
+    },
+    "http_404_examples": [
+      "/pt/blog/",
+      "/fr/blog/",
+      "/ru/blog/",
+      "/ru/products/slouch-хлопок-scrunch-knee-high-long-socks-40715/"
+    ],
+    "http_403_examples": [
+      "/wp-admin/admin-ajax.php",
+      "/fr/wp-admin/admin-ajax.php",
+      "/es/wp-json/",
+      "/fr/wp-json/",
+      "/pt/wp-json/"
+    ],
+    "crawled_examples": {
+      "total": 43,
+      "localized_product": 29,
+      "parameter_variant": 13,
+      "english_product": 1,
+      "file": "catalog-data/gsc-crawled-examples-2026-11-09.json"
+    },
+    "product_snippets": {
+      "report_updated_on": "2026-11-08",
+      "invalid": 18,
+      "valid": 0,
+      "reason": "Either offers, review or aggregateRating should be specified",
+      "decision": "Retain factual Product markup; no verified public offer price or customer reviews available. Rich-result eligibility is separate from page indexing.",
+      "documentation": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet"
+    },
+    "notes": [
+      "This is a later GSC report snapshot, not evidence that the same-day changes caused index growth.",
+      "All 5 forbidden examples are legacy WordPress endpoints; no customer-facing product page appears in this error list.",
+      "Parameterized quote/catalog URLs canonicalize to clean page URLs. Do not claim every excluded URL needs independent indexing."
+    ],
+    "product_56859_url_inspection": {
+      "checked_on": "2026-11-09",
+      "status": "indexed before this release",
+      "last_crawled_display": "2026-11-07 04:19:09",
+      "crawler": "Googlebot smartphone",
+      "crawl_allowed": true,
+      "fetch": "success",
+      "index_allowed": true,
+      "google_selected_canonical": "inspected URL",
+      "product_snippet_invalid_items": 1,
+      "note": "Single-URL inspection supersedes the delayed aggregate exclusion example; do not credit this release with new indexing."
+    }
+  },
+  "follow_up_publication": {
+    "date": "2026-11-09",
+    "status": "live",
+    "deployment": "https://glorystarwearing-qth1x2aid-glorystarpack-s-projects.vercel.app",
+    "deployment_id": "dpl_HCPGc2xyfs67tRgqEEvTzU8XjV15",
+    "predeploy_checks": 91,
+    "postbuild_checks": 27,
+    "local_canonical_pages_link_checked": 6156,
+    "production_english_pages_checked": 1026,
+    "legacy_redirect_rules_checked": 21,
+    "changes": [
+      "5 localized blog entry URLs permanently redirect to same-language buyer guides; empty blog link removed from homepages",
+      "Product 56859 factual specifications, sample checks, FAQ and gym-wear page link",
+      "Same-language product source retained in quote context, WhatsApp drafts and email payload",
+      "Consent grant after revoke works on the same page; shared scripts cache-busted"
+    ],
+    "google_product_reindex_request": "Not accepted: daily quota exceeded. Page was already indexed before this release. Do not claim a queued request.",
+    "google_404_validation": {
+      "status": "started",
+      "started_on": "2026-11-09",
+      "pending": 4,
+      "failed": 0,
+      "note": "Validation started is not validation passed; Google follow-up is pending."
+    },
+    "indexnow": {
+      "urls": 1,
+      "http_status": 200,
+      "meaning": "Receipt only, not indexing or ranking"
+    },
+    "mail_endpoint": "200, enabled:false; private SMTP_PASSWORD and actual inbox receipt still required",
+    "browser_verification": [
+      "Updated product content on production",
+      "SKU/product context prefilled in English quote form locally",
+      "English-to-French switch retains SKU and French product URL locally",
+      "Production French quote page serves current handler version"
+    ],
+    "proof_directory": "../optimization-proof-2026-11-09"
+  }
+}

@@ -68,7 +68,9 @@
   const choose = (choice) => {
     saveChoice(choice);
     if (choice === "accepted") loadAnalytics();
-    else setConsent("declined");
+    // A visitor can revoke and then grant consent again on the same page.
+    // Loading the library once must not prevent later preference updates.
+    setConsent(choice);
     hideBanner();
   };
 

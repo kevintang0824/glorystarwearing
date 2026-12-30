@@ -621,7 +621,7 @@ const footer = `
   </footer>`;
 
 const analytics = `
-  <script defer src="/assets/privacy-controls.js" data-measurement-id="GT-W6K5676W"></script>`;
+  <script defer src="/assets/privacy-controls.js?v=20261109-2" data-measurement-id="G-G2KNP547HS"></script>`;
 
 const card = (product, index = 100) => `
         <article class="catalog-card${index >= 24 ? " catalog-card--deferred" : ""}" data-catalog-item data-category="${html(product.groups.join(","))}" data-search="${html(`${product.title} ${product.sku} ${product.pills.join(" ")}`.toLowerCase())}">
@@ -696,7 +696,7 @@ const catalogPage = `<!doctype html>
   <link rel="stylesheet" href="/assets/seo-pages.css?v=20260828-3">
   <link rel="stylesheet" href="/assets/catalog.css?v=20260917-1">
   ${analytics}
-  <script defer src="/assets/seo-pages.js?v=20261030-1"></script>
+  <script defer src="/assets/seo-pages.js?v=20261109-2"></script>
   <script defer src="/assets/catalog.js?v=20260828-11"></script>
   <script type="application/ld+json">${jsonScript(collectionSchema)}</script>
 </head>
@@ -847,7 +847,7 @@ for (const product of catalog) {
   <link rel="stylesheet" href="/assets/seo-pages.css?v=20260828-3">
   <link rel="stylesheet" href="/assets/catalog.css?v=20260917-1">
   ${analytics}
-  <script defer src="/assets/seo-pages.js?v=20261030-1"></script>
+  <script defer src="/assets/seo-pages.js?v=20261109-2"></script>
   <script type="application/ld+json">${jsonScript(schema)}</script>
 </head>
 <body class="catalog-page">
@@ -951,12 +951,13 @@ homepage = homepage
   .replace(/Elite Collection-Soft/gi, "Soft-Touch Collection")
   .replace(/Elite Collection-Cool/gi, "Cooling Collection");
 homepage = homepage
-  .replace(/<script[^>]*id="google_gtagjs-js"[^>]*>[\s\S]*?<\/script>\s*<script[^>]*id="google_gtagjs-js-after"[^>]*>[\s\S]*?<\/script>/i, '<script defer src="/assets/privacy-controls.js" data-measurement-id="GT-W6K5676W"></script>')
+  .replace(/<script[^>]*id="google_gtagjs-js"[^>]*>[\s\S]*?<\/script>\s*<script[^>]*id="google_gtagjs-js-after"[^>]*>[\s\S]*?<\/script>/i, '<script defer src="/assets/privacy-controls.js?v=20261109-2" data-measurement-id="G-G2KNP547HS"></script>')
   .replace("WHAT OUR CUSTOMERS SAYS", "HOW WE REVIEW YOUR PROJECT")
   .replace("GLORY STAR GYM WEAR", "CLEAR CHECKPOINTS BEFORE BULK PRODUCTION")
   .replace(/<img[^>]+src="wp-content\/uploads\/2024\/07\/1-945x1024\.webp"[^>]*>\s*<noscript>[\s\S]*?<\/noscript>/i, '<div class="glory-process-proof"><p class="glory-process-proof__step">01 · Specification review</p><h3>Align the product brief before sampling</h3><p>We review the selected SKU, target fabric, measurements, color standards, branding, packaging and quantity split so open questions are visible early.</p><a href="/custom-activewear-process/">Review the custom process</a></div>')
   .replace(/<img[^>]+src="wp-content\/uploads\/2024\/07\/review2-945x1024\.webp"[^>]*>\s*<noscript>[\s\S]*?<\/noscript>/i, '<div class="glory-process-proof"><p class="glory-process-proof__step">02 · Approval control</p><h3>Use the approved sample as the reference</h3><p>Measurements, construction, artwork placement and packaging are checked against the agreed specification before bulk production is released.</p><a href="/activewear-quality-control/">See the quality-control framework</a></div>')
   .replace("Copyright © 2026 Glory Star Wear. All rights reserved.</span>", 'Copyright © 2026 Glory Star Wear. All rights reserved.<br><a href="/privacy-policy/">Privacy</a> · <a href="/terms-of-use/">Terms</a> · <a href="/cookie-policy/">Cookies</a> · <a href="/cookie-policy/" data-cookie-settings>Cookie settings</a></span>');
+if (!homepage.includes('href="/blog/"')) homepage = homepage.replace('<a href="/privacy-policy/">Privacy</a>', '<a href="/blog/">Activewear blog</a> · <a href="/privacy-policy/">Privacy</a>');
 if (!homepage.includes('/assets/home-trust.css')) homepage = homepage.replace("</head>", '<link rel="stylesheet" href="/assets/home-trust.css">\n</head>');
 homepage = homepage.replace(/(<div class="qodef-e swiper-slide[\s\S]*?)(?=<div class="qodef-e swiper-slide|\n\t<\/div>\s*\n\t\t<div class="swiper-button-prev")/g, (block) => {
   const id = block.match(/\bpost-(\d+)\b/)?.[1];
@@ -982,7 +983,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   page = enrichOrganizationJsonLd(page);
   page = page
     .replace(/\/assets\/seo-pages\.css(?:\?v=[^"']*)?/g, "/assets/seo-pages.css?v=20260828-3")
-    .replace(/\/assets\/seo-pages\.js(?:\?v=[^"']*)?/g, "/assets/seo-pages.js?v=20261030-1")
+    .replace(/\/assets\/seo-pages\.js(?:\?v=[^"']*)?/g, "/assets/seo-pages.js?v=20261109-2")
     .replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=GT-W6K5676W"><\/script>\s*<script>window\.dataLayer=window\.dataLayer\|\|\[\];function gtag\(\)\{dataLayer\.push\(arguments\)\}gtag\("js",new Date\(\)\);gtag\("config","GT-W6K5676W"\);<\/script>/gi, analytics.trim())
     .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/i, footer.trim());
   if (page.includes('class="nav-links"')) {

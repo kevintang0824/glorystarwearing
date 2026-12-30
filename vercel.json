@@ -53,7 +53,7 @@
       "permanent": true
     },
     {
-      "source": "/es/products/slouch-algodón-scrunch-knee-high-long-socks-40715/",
+      "source": "/es/products/slouch-algod\u00f3n-scrunch-knee-high-long-socks-40715/",
       "destination": "/es/products/slouch-cotton-scrunch-knee-high-long-socks-40715/",
       "permanent": true
     },
@@ -68,7 +68,7 @@
       "permanent": true
     },
     {
-      "source": "/pt/products/slouch-algodão-scrunch-knee-high-long-socks-40715/",
+      "source": "/pt/products/slouch-algod\u00e3o-scrunch-knee-high-long-socks-40715/",
       "destination": "/pt/products/slouch-cotton-scrunch-knee-high-long-socks-40715/",
       "permanent": true
     },
@@ -83,7 +83,7 @@
       "permanent": true
     },
     {
-      "source": "/ru/products/slouch-хлопок-scrunch-knee-high-long-socks-40715/",
+      "source": "/ru/products/slouch-\u0445\u043b\u043e\u043f\u043e\u043a-scrunch-knee-high-long-socks-40715/",
       "destination": "/ru/products/slouch-cotton-scrunch-knee-high-long-socks-40715/",
       "permanent": true
     },
@@ -93,7 +93,7 @@
       "permanent": true
     },
     {
-      "source": "/ru/products/полиамид-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
+      "source": "/ru/products/\u043f\u043e\u043b\u0438\u0430\u043c\u0438\u0434-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
       "destination": "/ru/products/nylon-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
       "permanent": true
     },
@@ -103,7 +103,7 @@
       "permanent": true
     },
     {
-      "source": "/zh-cn/products/slouch-棉-scrunch-knee-high-long-socks-40715/",
+      "source": "/zh-cn/products/slouch-\u68c9-scrunch-knee-high-long-socks-40715/",
       "destination": "/zh-cn/products/slouch-cotton-scrunch-knee-high-long-socks-40715/",
       "permanent": true
     },
@@ -113,8 +113,33 @@
       "permanent": true
     },
     {
-      "source": "/zh-cn/products/锦纶-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
+      "source": "/zh-cn/products/\u9526\u7eb6-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
       "destination": "/zh-cn/products/nylon-workout-tote-bag-travel-shoulder-bags-for-women-40070/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/",
+      "destination": "/fr/activewear-manufacturing-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog/",
+      "destination": "/es/activewear-manufacturing-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/blog/",
+      "destination": "/pt/activewear-manufacturing-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/",
+      "destination": "/ru/activewear-manufacturing-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-cn/blog/",
+      "destination": "/zh-cn/activewear-manufacturing-guides/",
       "permanent": true
     }
   ],
@@ -145,7 +170,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300, s-maxage=31536000, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=60"
         }
       ]
     },
@@ -172,9 +197,14 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600"
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/inquiry.mjs": {
+      "maxDuration": 30
+    }
+  }
 }

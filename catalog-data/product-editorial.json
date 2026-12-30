@@ -756,6 +756,48 @@
         "/products/tanks-workout-clothing-59261/",
         "/products/fitness-tank-tops-59192/"
       ]
+    },
+    "products/exercise-bodysuit-activewear-jumpsuits-one-piece-gym-outfit-56859/index.html": {
+      "dateModified": "2026-11-09",
+      "localizedLastmod": "2026-09-17",
+      "sku": "SP2796 OD",
+      "id": "56859",
+      "title": "90/10 Seamless Workout Jumpsuit",
+      "description": "Style 56859: seamless workout jumpsuit, 90% nylon / 10% spandex, sizes XS–XL. Compare fit checks and request a private-label quote for SKU SP2796 OD.",
+      "summary": "A one-piece workout jumpsuit listed in the seamless catalog range. SKU SP2796 OD lists 90% nylon / 10% spandex, sizes XS/S/M/L/XL and 6 color options. Use it as a private-label starting point; confirm the selected size, color and specification before ordering.",
+      "material": "90% nylon / 10% spandex",
+      "size": "XS/S/M/L/XL",
+      "colors": "6 colors",
+      "construction": "One-piece workout jumpsuit; listed in the seamless catalog range",
+      "guide": "/gym-wear-manufacturer/",
+      "interest": "gym-wear",
+      "checks": [
+        "Measure torso length, inseam and rise on the sample; compare standing, seated and overhead movement against your intended fit.",
+        "Review coverage and opacity in the selected color under the agreed lighting and movement conditions. Fabric composition alone does not establish opacity.",
+        "Check neckline, armholes and leg openings for pressure, gaping or movement during fitting. Record the sample size and wearer measurements.",
+        "Agree a wash-and-recovery check, then compare dimensions and shape with the approved measurement chart before bulk approval."
+      ],
+      "faq": [
+        {
+          "question": "What material, sizes and colors are listed for jumpsuit 56859?",
+          "answer": "SKU SP2796 OD lists 90% nylon / 10% spandex, sizes XS/S/M/L/XL and 6 color options. These are catalog references, not a live stock count. Request the size chart and current color references for the selected order."
+        },
+        {
+          "question": "How should a brand check the fit of a one-piece workout jumpsuit?",
+          "answer": "Review torso length, rise and inseam together because the upper and lower fit are connected. Check standing, seated and overhead movement, then record neckline, armhole and leg-opening observations against the intended wearer and measurement chart."
+        },
+        {
+          "question": "Is this jumpsuit certified, compression-rated or guaranteed squat-proof?",
+          "answer": "The catalog composition and seamless category do not establish a certification, compression rating or opacity guarantee. Specify the intended performance requirement and review the selected color, sample and relevant test evidence before making a claim."
+        },
+        {
+          "question": "What should I include in a private-label quote for SKU SP2796 OD?",
+          "answer": "Include quantities by size and color, measurements, artwork placement, labels, packaging, destination and requested timing. Ask for the MOQ, sample charge, preparation time and customization feasibility for this jumpsuit. The existing-legging minimum does not apply to this product."
+        }
+      ],
+      "related": [
+        "/products/seamless-clothing-women-s-one-piece-workout-bodysuit-59323/"
+      ]
     }
   }
 }

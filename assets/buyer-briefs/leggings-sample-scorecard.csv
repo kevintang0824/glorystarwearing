@@ -1,0 +1,10 @@
+sample_id,revision,fabric_reference,colour,size,activity,check,method,agreed_acceptance,observation,evidence_reference,decision,revision_owner,retest_date
+,,,,,,opacity,Compare standing and stretched garment in documented lighting,,,,,,
+,,,,,,waistband,Record waistband position before and after agreed movement sequence,,,,,,
+,,,,,,pocket_empty,Check pocket opening and seam condition without load,,,,,,
+,,,,,,pocket_loaded,Repeat movement sequence using agreed phone dimensions and mass,,,,,,
+,,,,,,surface_before,Photograph inner thigh seat and pocket contact areas before wear,,,,,,
+,,,,,,surface_after,Repeat photos after documented wear and care cycles,,,,,,
+,,,,,,measurements_before,Record agreed garment measurements before wear and care,,,,,,
+,,,,,,measurements_after,Repeat measurements using the same garment resting method,,,,,,
+,,,,,,bulk_reference,Match approved revision fabric colour and sample identifiers to order,,,,,,

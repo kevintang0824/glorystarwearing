@@ -1,3 +1,4 @@
+import { measurementId } from './analytics-config.mjs';
 import fs from "node:fs";
 import path from "node:path";
 
@@ -119,7 +120,7 @@ const specialHtmlFiles = [];
 const noindexHtmlFiles = [];
 const walk = (directory) => {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if ([".catalog-build", ".git", ".vercel", ".wrangler", "public"].includes(entry.name)) continue;
+    if ([".catalog-build", ".git", ".vercel", ".wrangler", "public", "node_modules"].includes(entry.name)) continue;
     const entryPath = path.join(directory, entry.name);
     if (entry.isDirectory() && directory === path.join(root, "scripts") && entry.name === "templates") continue;
     if (entry.isDirectory()) walk(entryPath);
@@ -233,9 +234,9 @@ for (const pagePath of htmlFiles) {
   }
   const cleanTitle = pageTitle[0]?.[0].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim() ?? "";
   const cleanDescription = pageDescription[0]?.[0].match(/\bcontent=["']([^"']*)["']/i)?.[1].trim() ?? "";
-  const analyticsTargets = [...page.matchAll(/<script\b[^>]*src=["']\/assets\/privacy-controls\.js["'][^>]*data-measurement-id=["']([^"']+)["'][^>]*>/gi)].map((match) => match[1]);
-  if (analyticsTargets.length !== 1 || analyticsTargets[0] !== "GT-W6K5676W") {
-    add("error", "analytics-target", `${label}: expected one GT-W6K5676W config; found ${analyticsTargets.join(", ") || "none"}.`);
+  const analyticsTargets = [...page.matchAll(/<script\b[^>]*src=["']\/assets\/privacy-controls\.js(?:\?[^"']*)?["'][^>]*data-measurement-id=["']([^"']+)["'][^>]*>/gi)].map((match) => match[1]);
+  if (analyticsTargets.length !== 1 || analyticsTargets[0] !== measurementId) {
+    add("error", "analytics-target", `${label}: expected one ${measurementId} config; found ${analyticsTargets.join(", ") || "none"}.`);
   }
   if (label === "index.html") {
     const cleanH1 = page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
@@ -328,7 +329,7 @@ for (const pagePath of htmlFiles) {
   }
   if (cleanTitle.length > 60) add("warning", "title-length", `${label}: title is ${cleanTitle.length} characters.`);
   if (cleanDescription.length > 160) add("warning", "description-length", `${label}: description is ${cleanDescription.length} characters.`);
-  if (!/src=["']\/assets\/privacy-controls\.js["']/i.test(page)) {
+  if (!/src=["']\/assets\/privacy-controls\.js(?:\?[^"']*)?["']/i.test(page)) {
     add("error", "analytics-consent", `${label}: consent-controlled analytics loader is missing.`);
   }
   if (/src=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(page) || /data-rocket-src=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(page)) {
@@ -363,8 +364,15 @@ for (const pagePath of htmlFiles) {
   for (const match of page.matchAll(/\bhref=["']#([^"']+)["']/gi)) {
     if (!pageIds.has(match[1])) add("error", "missing-anchors", `${label}: #${match[1]} does not exist.`);
   }
-  for (const match of page.matchAll(/<a\b[^>]*\bhref=["'](\/[^"'#?]*)["']/gi)) {
+  for (const match of page.matchAll(/<a\b[^>]*\bhref=["'](\/[^"'#?]*)["'][^>]*>/gi)) {
     const route = match[1].replace(/^\/+|\/+$/g, "");
+    if (/^assets\/buyer-briefs\/[a-z-]+\.(?:txt|csv)$/.test(route) && /\bdownload(?:\s|=|>)/i.test(match[0] + ">")) {
+      const brief = path.join(root, route);
+      if (!fs.existsSync(brief) || !fs.statSync(brief).isFile() || fs.statSync(brief).size === 0) {
+        add("error", "buyer-brief", `${label}: ${match[1]} is missing or empty.`);
+      }
+      continue;
+    }
     const expected = route ? path.join(root, route, "index.html") : htmlPath;
     const generated = route ? path.join(root, "public", route, "index.html") : htmlPath;
     if (!fs.existsSync(expected) && !fs.existsSync(generated)) add("error", "internal-link", `${label}: ${match[1]} has no matching HTML page.`);

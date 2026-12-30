@@ -9,3 +9,4 @@ public
 /products/
 /wp-content/uploads/catalog/
 /release-cache-upload/
+node_modules/

@@ -1,0 +1,383 @@
+{
+  "captured_on": "2026-11-16",
+  "timezone": "Asia/Shanghai",
+  "site": "https://glorystarwearing.com/",
+  "source": "Authenticated Google Search Console UI; production endpoint fetch; Vercel production environment names only. Windsor reads remain blocked by connected-account plan quota.",
+  "search_console": {
+    "property": "sc-domain:glorystarwearing.com",
+    "search_type": "web",
+    "period_start": "2026-10-18",
+    "period_end": "2026-11-14",
+    "clicks": 0,
+    "impressions": 239,
+    "ctr_display": "0%",
+    "average_position": 18.9,
+    "query_examples": [
+      {
+        "query": "legging personnalisé",
+        "clicks": 0,
+        "impressions": 29
+      },
+      {
+        "query": "private label leggings manufacturer",
+        "clicks": 0,
+        "impressions": 11
+      }
+    ],
+    "priority_pages": [
+      {
+        "path": "/fr/custom-leggings-manufacturer/",
+        "clicks": 0,
+        "impressions": 34
+      },
+      {
+        "path": "/custom-leggings-manufacturer/",
+        "clicks": 0,
+        "impressions": 20
+      },
+      {
+        "path": "/pt/custom-leggings-manufacturer/",
+        "clicks": 0,
+        "impressions": 9
+      }
+    ],
+    "index_report_updated_on": "2026-11-13",
+    "indexed": 2116,
+    "not_indexed": 7124,
+    "index_exclusions": {
+      "alternate_with_proper_canonical": 3061,
+      "http_403": 5,
+      "redirect": 5,
+      "discovered_not_indexed": 4034,
+      "crawled_not_indexed": 15,
+      "http_404": 4
+    },
+    "http_404_validation": "Started; not yet passed",
+    "notes": [
+      "Index totals include all known localized and parameterized URLs; not the English sitemap size.",
+      "Prior index report on November 6 showed 2056 indexed pages. The 60-page change is an observation, not causal evidence for the November 9 changes.",
+      "The rolling 28-day performance window overlaps the prior snapshot and is not a controlled before/after comparison.",
+      "Small impression counts do not identify a single cause for zero clicks. Review query-page-country-device positions and snippets before changing copy."
+    ]
+  },
+  "inquiries": {
+    "recipient": "kevin@glorystarwears.com",
+    "api_get_status": 200,
+    "email_enabled": false,
+    "smtp_password_present": false,
+    "whatsapp_retained": true,
+    "confirmed_b2b_leads": null,
+    "required_next_step": "Private SMTP client authorization configuration followed by actual inbox delivery verification"
+  },
+  "production_spot_checks": {
+    "sitemap_http_status": 200,
+    "french_blog_http_status": 308,
+    "french_blog_destination": "/fr/activewear-manufacturing-guides/"
+  },
+  "ga4": {
+    "property_id": "548811252",
+    "target_stream_id": "16301499650",
+    "current_period_metrics": null,
+    "status": "No current GA4 report was retrieved; do not substitute property-wide or historical figures."
+  },
+  "ai_visibility": {
+    "current_recommendations_verified": null,
+    "current_citations_verified": null,
+    "note": "No fresh independent AI-product test was performed. Prior Google AI impressions must not be labeled ChatGPT recommendations."
+  },
+  "leggings_page_detail": {
+    "captured_on": "2026-11-16",
+    "period_start": "2026-10-18",
+    "period_end": "2026-11-14",
+    "source": "Authenticated GSC page-filtered reports with position metric enabled",
+    "english": {
+      "path": "/custom-leggings-manufacturer/",
+      "impressions": 20,
+      "clicks": 0,
+      "average_position": 66.2,
+      "query_examples": [
+        {
+          "query": "private label leggings manufacturer",
+          "impressions": 11,
+          "clicks": 0,
+          "position": 82.8
+        },
+        {
+          "query": "private label custom leggings",
+          "impressions": 3,
+          "clicks": 0,
+          "position": 36.0
+        },
+        {
+          "query": "private label leggings",
+          "impressions": 2,
+          "clicks": 0,
+          "position": 78.0
+        },
+        {
+          "query": "custom workout leggings suppliers",
+          "impressions": 1,
+          "clicks": 0,
+          "position": 45.0
+        }
+      ]
+    },
+    "french": {
+      "path": "/fr/custom-leggings-manufacturer/",
+      "impressions": 34,
+      "clicks": 0,
+      "average_position": 27.3,
+      "query_examples": [
+        {
+          "query": "legging personnalisé",
+          "impressions": 29,
+          "clicks": 0,
+          "position": 25.6
+        },
+        {
+          "query": "leggings personnalisé",
+          "impressions": 4,
+          "clicks": 0,
+          "position": 44.5
+        }
+      ]
+    },
+    "interpretation": "Small samples and low positions do not isolate snippet CTR as the cause of zero clicks. Improve purchasing relevance and conversion while monitoring ranking and clicks. Query rows are incomplete and must not be summed into page totals."
+  },
+  "leggings_release": {
+    "status": "live",
+    "date": "2026-11-16",
+    "pages": [
+      "/custom-leggings-manufacturer/",
+      "/fr/custom-leggings-manufacturer/"
+    ],
+    "changes": [
+      "Purchasing-focused titles and descriptions",
+      "Existing-style minimum and sampling time visible in hero with scope conditions",
+      "Three source-linked SKU cards and same-page style selection",
+      "Inline form: name, email and requirements required; quantity and project route optional",
+      "Localized WhatsApp and mail-client drafts; no automatic server mail submission",
+      "Consent-gated funnel events without form answers"
+    ],
+    "validation": {
+      "predeploy_checks": 92,
+      "postbuild_checks": 27,
+      "local_pages_verified": 6156,
+      "new_handler_tests": 3,
+      "browser": "English and French style selection verified; 3 required fields; optional disclosure; invalid email retains values and stays on page; both 390px documents have clientWidth=scrollWidth=390",
+      "production_english_pages_verified": 1026,
+      "production_network_retries": 4,
+      "production_focused_pages_verified": [
+        "English and French metadata, JSON-LD, form controls, SKU actions and current assets",
+        "Production French style selection: 59243 and selected-styles",
+        "Cloudflare email obfuscation accounted for; underlying metadata and form controls match"
+      ],
+      "operator_qa": "Visits and CTA checks on November 16 are operator QA; not customer leads"
+    },
+    "pre_release_french_google_inspection": "Already indexed",
+    "result_note": "No post-release CTR, ranking or lead improvement observed yet. Opening a draft is not a sent inquiry.",
+    "deployment": "https://glorystarwearing-48oz25drx-glorystarpack-s-projects.vercel.app",
+    "deployment_id": "dpl_HVdd6euQJySKNm7nU5VAfjtAoAtF",
+    "production_site": "https://glorystarwearing.com",
+    "indexnow": {
+      "english_page_urls": 1,
+      "http_status": 200,
+      "meaning": "receipt only"
+    },
+    "french_reindex": "accepted; priority crawl queue",
+    "english_reindex": "accepted; priority crawl queue",
+    "google_indexing_note": "Both pages were indexed before this release. Accepted refresh requests do not establish that revised snippets are displayed or ranking/CTR improved."
+  },
+  "commercial_page_detail": {
+    "captured_on": "2026-11-16",
+    "period_start": "2026-10-18",
+    "period_end": "2026-11-14",
+    "source": "Authenticated GSC page-filtered reports, position enabled",
+    "pages": [
+      {
+        "path": "/private-label-activewear/",
+        "impressions": 4,
+        "clicks": 0,
+        "average_position": 35.0,
+        "query_examples": [
+          {
+            "query": "private label active tags",
+            "impressions": 3,
+            "clicks": 0,
+            "position": 38.7
+          }
+        ]
+      },
+      {
+        "path": "/sports-bra-manufacturer/",
+        "impressions": 3,
+        "clicks": 0,
+        "average_position": 51.0,
+        "query_examples": [
+          {
+            "query": "generic brand sports bra manufacturer",
+            "impressions": 2,
+            "clicks": 0,
+            "position": 50.0
+          }
+        ]
+      },
+      {
+        "path": "/gym-wear-manufacturer/",
+        "impressions": 6,
+        "clicks": 0,
+        "average_position": 29.8,
+        "query_examples": [
+          {
+            "query": "gymwear manufacturer",
+            "impressions": 3,
+            "clicks": 0,
+            "position": 53.3
+          }
+        ]
+      }
+    ],
+    "interpretation": "Very small samples and low positions do not establish snippet CTR as the cause of zero clicks. Private-label page had label-heavy imagery; garment collection references were brought forward. No keyword demand or growth is inferred from these limited query examples."
+  },
+  "commercial_release": {
+    "date": "2026-11-16",
+    "status": "live",
+    "pages": [
+      "/private-label-activewear/",
+      "/sports-bra-manufacturer/",
+      "/gym-wear-manufacturer/"
+    ],
+    "validation": {
+      "predeploy_checks": 93,
+      "postbuild_checks": 27,
+      "local_canonical_pages_verified": 6156,
+      "new_tests": 3,
+      "browser": "All three pages: correct product category, selected SKU and route retained. Sports bra sample-evaluation and gym replace-supplier paths verified. Invalid email blocks navigation and retains message. All 390px documents: clientWidth=scrollWidth=390.",
+      "production_english_canonical_pages": 1026,
+      "legacy_redirects": 21,
+      "target_pages": 3,
+      "production_prefill": "Private label 59311/selected-styles; sports bra 59219/sample-evaluation; gym wear 58920/replace-supplier",
+      "operator_qa": "Browser visits and clicks are operator QA on November 16, not customer growth or leads"
+    },
+    "changes": [
+      "Page-specific purchasing titles and descriptions",
+      "Garment-first private-label collection; sports bra fit and samples; gym garment mix and per-style quotation",
+      "Nine source-linked card placements with verified SKU facts",
+      "Three-required-field inline inquiries with optional category-specific brief",
+      "Consent-gated category-specific funnel events; WhatsApp and email-app drafts"
+    ],
+    "mail": "Automatic server delivery remains off; mail buttons open visitor email clients.",
+    "growth_status": "No post-release CTR, rank or confirmed-inquiry improvement measured yet.",
+    "pre_release_private_label_inspection": {
+      "status": "indexed",
+      "last_crawled_display": "2026-10-27 00:27:51",
+      "crawler": "Googlebot smartphone",
+      "crawl_allowed": true,
+      "fetch": "success",
+      "index_allowed": true,
+      "google_selected_canonical": "inspected URL"
+    },
+    "deployment": "https://glorystarwearing-aaeht4anu-glorystarpack-s-projects.vercel.app",
+    "deployment_id": "dpl_5ZKiDKuuqGchKSm8o6yPVvf59Dhv",
+    "production_site": "https://glorystarwearing.com",
+    "indexnow": {
+      "urls": 3,
+      "http_status": 200,
+      "meaning": "receipt only, not crawling/indexing/ranking"
+    },
+    "google_reindex": {
+      "private_label": "accepted",
+      "sports_bra": "accepted",
+      "gym_wear": "not accepted: daily quota exceeded",
+      "meaning": "Private label and sports bra requests accepted; gym wear request not accepted due to daily quota. All three URLs were already indexed before these requests. No post-release indexing/ranking improvement inferred.",
+      "proof_directory": "../optimization-proof-2026-11-16/"
+    },
+    "pre_request_index_status": {
+      "private_label": "indexed",
+      "sports_bra": "indexed",
+      "gym_wear": "indexed"
+    }
+  },
+  "yoga_sets_release": {
+    "date": "2026-11-16",
+    "status": "live",
+    "pages": [
+      "/yoga-wear-manufacturer/",
+      "/activewear-sets-manufacturer/"
+    ],
+    "search_baseline": {
+      "source": "Authenticated Google Search Console UI; exact canonical page filters; web search",
+      "date_from": "2026-10-18",
+      "date_to": "2026-11-14",
+      "yoga_wear": {
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": null,
+        "average_position": null,
+        "query_rows": "No data"
+      },
+      "activewear_sets": {
+        "impressions": 4,
+        "clicks": 0,
+        "ctr": 0,
+        "average_position": 15.0,
+        "query_rows": "No data"
+      }
+    },
+    "interpretation": "Yoga wear has no observed search impressions in this range, so CTR and average position are not meaningful. Sets has only four impressions: insufficient sample to identify a snippet problem. Queries were not exposed in the filtered UI.",
+    "mail": "Mail buttons open visitor email clients; automatic server delivery remains off.",
+    "growth_status": "No post-release CTR, rank or confirmed-inquiry improvement measured.",
+    "pre_release_google_index_status": {
+      "yoga_wear": "Discovered - currently not indexed. No prior crawl date available. Sitemap and localized referring URLs are listed.",
+      "activewear_sets": "Indexed"
+    },
+    "validation": {
+      "predeploy_checks": 93,
+      "commercial_form_tests": 4,
+      "mobile": "Both pages clientWidth=scrollWidth=390. Yoga 59243/sample-evaluation retained. Sets 58764/custom-design/complete-sets and size-pairing retained. Invalid yoga email blocked navigation and retained requirements.",
+      "desktop": "1280 px sets page: 2-column hero; all four hero/reference images loaded.",
+      "postbuild_checks": 27,
+      "packaged_static_files": 14699,
+      "release_verified": "1002 products, 7994 media files, 1026 English canonical URLs; full English/localized contract verifier passed",
+      "focused_production": "Both target pages HTTP 200; source/live metadata, JSON-LD, form controls, SKU actions and unchanged shared assets match.",
+      "browser_production": "Yoga 59243/sample-evaluation; sets 58764/custom-design/complete-sets; each 3 required fields.",
+      "operator_qa": "Browser visits and clicks are operator QA, not customer growth or delivered inquiries.",
+      "production_english_canonical_pages": 1026,
+      "organization_parity": "1026/1026",
+      "legacy_redirects": 21,
+      "production_check": "passed",
+      "production_warning": "Inherited Cloudflare Google-Extended root Allow/Disallow overlap warning; not treated as proof of a Googlebot indexing block."
+    },
+    "publication_date": "2026-11-17",
+    "deployment_attempts": [
+      {
+        "result": "network fetch failed before deployment creation",
+        "verified": "Vercel deployment list still showed prior release aaeht4anu as latest; no new deployment created; retrying identical verified build."
+      },
+      {
+        "result": "retry succeeded",
+        "state": "READY",
+        "deployment_id": "dpl_GLuZijunXjZgjNmv1tEcrAM6cT1Y"
+      }
+    ],
+    "deployment": "https://glorystarwearing-1xkrcbc03-glorystarpack-s-projects.vercel.app",
+    "deployment_id": "dpl_GLuZijunXjZgjNmv1tEcrAM6cT1Y",
+    "production_site": "https://glorystarwearing.com",
+    "indexnow": {
+      "urls": 2,
+      "http_status": 200,
+      "meaning": "receipt only, not crawling, indexing or ranking"
+    },
+    "google_yoga_live_test": {
+      "displayed_time": "2026-11-17 09:44",
+      "result": "URL is available to Google; can be indexed",
+      "meaning": "Technical live test passed, not an indexed-status change."
+    },
+    "google_requests": {
+      "date": "2026-11-17",
+      "yoga_wear": "Not accepted: daily quota exceeded",
+      "activewear_sets": "Not requested again after the yoga request confirmed the daily quota was exhausted",
+      "meaning": "Yoga remains discovered - currently not indexed. A successful live test and update notification do not establish indexed status."
+    }
+  }
+}

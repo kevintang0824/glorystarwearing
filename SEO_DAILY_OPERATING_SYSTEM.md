@@ -1,6 +1,29 @@
 # Glory Star Wear SEO / AEO 每日运营系统
 
+## 2026-11-09 第二批验证规则
+
+- 发布输出现检查所有 6,156 个规范页面中的站内目录链接；旧路径必须有可解析的永久重定向且目标文件存在。构建检查验证 Vercel 编译后的跳转，生产检查逐一请求旧 URL 与终点。
+- 5 个语言版 `/blog/` 入口归并到同语言 `/activewear-manufacturing-guides/`；英文空博客继续 noindex，不在站点地图中。若日后创建实际本地化博客，需明确迁移策略并调整此重定向。
+- 多语言询价保留当前语言的产品来源，WhatsApp 与邮件采用相同路径规则；邮件仍待私密 SMTP 配置和实收验收。不要把源链接修复当作邮件已经送达。
+- 本轮内容目标是 GSC 延迟报告中的唯一英文“已抓取未收录”样本 56859（单页检查确认上线前已收录）：补充现有目录事实、连体服试样检查、SKU 询价和商业页内链。英文内容日期更新，未重写的语言版仍保留原日期。
+- Google 产品摘要缺少售价/评价的提示属于富媒体资格问题。没有真实可公开的报价和评价时，不填写虚构 Offer、零元价格或星级。
+
+
 更新时间：2026-08-30
+
+## 2026-11-09 首批实施与邮件启用
+
+最新数据以 `SEO_GROWTH_SCORECARD.md` 和 `catalog-data/growth-baseline-2026-11-09.json` 为准；后面的旧日期记录属于历史。
+
+- 已优化六个英文商业页面及法文 leggings 页面，增加采购路线、询价预选与采购清单。报价页保留四个必填项；首页两表单保留三个必填项。
+- 当前站点 GA4：资源 548811252，数据流 16301499650，衡量 ID G-G2KNP547HS。旧域名 glorystarwears.com 的数据流保持原样，其数字不得混作本站基线。后续查询必须按 `streamId=16301499650` 或 `hostName=glorystarwearing.com` 过滤，不能直接使用整个资源的汇总数。
+- 邮件固定接收地址 `kevin@glorystarwears.com`，保留 WhatsApp。`GET /api/inquiry/` 只返回是否启用；未配置时不显示邮件提交按钮。POST 使用 TLS SMTP，只有收件人被服务器接受才返回询价编号。
+- 在 Vercel 项目私密 Production 环境设置 `SMTP_HOST`、`SMTP_PORT`（465 或 587）、`SMTP_USER`、`SMTP_PASSWORD`（企业邮箱客户端授权码）。不要把授权码写入源码、工单或聊天。公开 MX 指向网易企业邮，实际发信主机以该邮箱的客户端设置为准。
+- 已预填 `SMTP_HOST=smtp.qiye.163.com`、`SMTP_PORT=465`、`SMTP_USER=kevin@glorystarwears.com`，开关为 false；实际主机仍须通过授权后的连接测试确认。暂不对正式站开启 `INQUIRY_EMAIL_ENABLED=true`。先在私密环境运行 `node scripts/verify-inquiry-smtp.mjs --send-test`，确认目标邮箱实际收到测试邮件，再启用该变量并重新部署。测试邮件不是客户询盘。
+- 如果授权码只保存在 Vercel 敏感变量中，不要尝试导出或在日志中打印它。用带 `--prod --skip-domain` 的候选部署及运行时 `INQUIRY_EMAIL_ENABLED=true` 覆盖进行受控测试，现有正式域名保持关闭。通过授权的 `vercel curl` 向候选部署发一封明确标为测试的询价；收件人确认后才更新项目开关并 promote 该部署。
+- 启用后从正式报价页提交一次明确标为测试的询价，核对网站编号、邮箱编号和回复地址；复核失败时保留字段以及 WhatsApp 备用入口。SMTP 接受不等于工作人员已读，更不等于合格线索。
+- `quote_submitted` 仅记录有同意统计的邮件提交成功；`whatsapp_draft_opened` 只表示打开草稿。GA4 自动表单互动、出站点击及站内搜索事件已关闭，避免混算和采集草稿查询参数。
+- 邮件记录以企业邮箱为存储，不声称已有独立 CRM 或持久队列。重复请求与每 15 分钟 5 次限制仅作用于单个温热函数实例；跨实例滥用控制需结合 Vercel Firewall 和邮箱服务商配额。错误不会清空客户已填资料，接口不记录表单正文或凭据。
 
 ## 北极星目标
 

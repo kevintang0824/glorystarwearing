@@ -9,6 +9,17 @@ const checks = [];
 const fail = (message) => failures.push(message);
 const pass = (message) => checks.push(message);
 
+// Check the compiled routing artifact, not just the source configuration.
+const redirects = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects.filter(rule => !rule.has);
+const builtRoutes = JSON.parse(fs.readFileSync(path.join(outputRoot, 'config.json'), 'utf8')).routes;
+for (const rule of redirects) {
+  const built = builtRoutes.find(route => !route.has && route.src && new RegExp(route.src).test(rule.source) && [301, 308].includes(route.status));
+  if (!built || built.headers?.Location !== rule.destination || !fs.existsSync(path.join(staticRoot, rule.destination, 'index.html'))) {
+    fail(`Built redirect or destination missing: ${rule.source} -> ${rule.destination}`);
+  }
+}
+if (!failures.length) pass(`${redirects.length} legacy redirects and their destination pages packaged`);
+
 if (!fs.existsSync(staticRoot)) {
   console.error("ERROR: .vercel/output/static is missing. Run `vercel build --prod` first.");
   process.exit(1);
@@ -125,9 +136,12 @@ else {
   else pass("IndexNow root key packaged");
 }
 
+if (!fs.existsSync(path.join(outputRoot, 'functions/api/inquiry.func/.vc-config.json'))) fail('Inquiry email function is missing from the build.');
+else pass('Inquiry email function packaged separately from public files');
+
 const forbiddenPatterns = [
   /^SEO_.*\.md$/i,
-  /^scripts\//i,
+  /^(?:scripts|server|api|node_modules)\//i,
   /^(?:package(?:-lock)?\.json|turbo\.json)$/i,
   /(?:^|\/)\.(?:turbo|wrangler)(?:\/|$)/i,
   /(?:^|\/)\.env/i,

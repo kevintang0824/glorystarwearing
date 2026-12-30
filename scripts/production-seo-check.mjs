@@ -118,7 +118,7 @@ try {
   if (/^User-agent:\s*\*\s*[\r\n]+Disallow:\s*\/\s*$/mi.test(body)) fail("Production robots.txt blocks all crawlers.");
   const blockedAiBots = [...body.matchAll(/^User-agent:\s*(OAI-SearchBot|Claude-SearchBot|Claude-User|Google-Extended|PerplexityBot|Perplexity-User)\s*[\r\n]+Disallow:\s*\/\s*$/gmi)]
     .map((match) => match[1]);
-  if (blockedAiBots.length) warn(`Production robots.txt blocks AI retrieval agents: ${blockedAiBots.join(", ")}. Review this against the AI citation policy.`);
+  if (blockedAiBots.length) warn(`Production robots.txt contains root Disallow entries for: ${blockedAiBots.join(", ")}. Inspect combined Allow/Disallow precedence and Cloudflare additions before concluding that retrieval is blocked.`);
 } catch (error) {
   fail(`Could not fetch production robots.txt: ${error.message}`);
 }
@@ -208,6 +208,20 @@ if (origin === canonicalOrigin) {
 }
 
 console.log(`Production SEO check: ${origin}`);
+const redirects = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects.filter(rule => !rule.has);
+await Promise.all(redirects.map(async rule => {
+  try {
+    const response = await fetchPage(origin + rule.source, { redirect: 'manual' });
+    const target = new URL(response.headers.get('location') || '/__missing__/', origin);
+    if (![301,308].includes(response.status) || target.origin !== origin || target.pathname !== rule.destination) {
+      fail(`Legacy URL ${rule.source} returned ${response.status} -> ${target.href}; expected a permanent redirect to ${rule.destination}`);
+      return;
+    }
+    const destination = await fetchPage(target.href, { redirect: 'manual' });
+    if (destination.status !== 200) fail(`Redirect destination ${rule.destination} returned HTTP ${destination.status}`);
+  } catch (error) { fail(`Could not verify legacy redirect ${rule.source}: ${error.message}`); }
+}));
+console.log(`Legacy redirects checked: ${redirects.length}`);
 console.log(`Local sitemap URLs: ${localUrls.length} | production sitemap URLs: ${productionUrls.length} | pages checked: ${pageResults.length} | Organization parity: ${organizationParityCount}/${localUrls.length}`);
 for (const message of warnings) console.warn(`WARNING: ${message}`);
 if (failures.length) {

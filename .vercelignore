@@ -6,6 +6,8 @@ SEO_*.md
 .catalog-build
 .turbo
 .wrangler
+wrangler*.jsonc
+CLOUDFLARE_*.md
 products
 public
 wp-content/uploads/catalog

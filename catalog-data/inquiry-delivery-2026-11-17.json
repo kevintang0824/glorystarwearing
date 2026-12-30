@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-17",
+  "status": "redeployed and tested; production email remains unavailable pending private SMTP_PASSWORD save",
+  "recipient": "kevin@glorystarwears.com",
+  "channels": [
+    "automatic server email after SMTP verification",
+    "WhatsApp draft",
+    "visitor email-app draft / direct mail fallback"
+  ],
+  "scope": [
+    "homepage forms",
+    "contact form",
+    "unified quote form and localized variants",
+    "English/French leggings landing forms",
+    "five English commercial landing forms"
+  ],
+  "validation": {
+    "mail_tests": 13,
+    "predeploy_checks": 93,
+    "mobile_mock": "390px no overflow; initial 502 retained message, selected SKU 58764, complete-sets unit and WhatsApp; retry with same UUID accepted; subsequent duplicate click made no extra POST. Mock only, no real email sent.",
+    "postbuild_checks": 27,
+    "focused_live_pages": 25,
+    "focused_live": "25 primary and localized form pages reference current email script exactly once and retain WhatsApp; sender asset matches source; API no-store/noindex response contract passes.",
+    "production_canonical_pages": 1026,
+    "organization_parity": "1026/1026",
+    "legacy_redirects": 21
+  },
+  "delivery_semantics": "Accepted means SMTP accepted the fixed recipient. Actual inbox receipt needs a real test and confirmation. Not a durable CRM/outbox. Warm-instance rate and retry controls are supplemented by client duplicate suppression.",
+  "configuration_observations": [
+    "Production metadata and authenticated dashboard list SMTP_HOST, SMTP_PORT, SMTP_USER, INQUIRY_EMAIL_ENABLED; SMTP_PASSWORD absent.",
+    "User reported adding SMTP_PASSWORD; subsequent live metadata/dashboard still did not show it. Prepared Secret/Production entry in authenticated dashboard for user to paste privately. No credential value read or written by agent."
+  ],
+  "actual_smtp_verification": "not reached: runtime configuration unavailable",
+  "actual_test_email": "Valid production endpoint test returned HTTP 503 email_unavailable; no mail sent",
+  "production_enabled": "INQUIRY_EMAIL_ENABLED set true for new deployments; GET readiness also requires all SMTP fields and successful SMTP verification. With no SMTP_PASSWORD, availability remains false.",
+  "deployment": "https://glorystarwearing-7rl2kk83o-glorystarpack-s-projects.vercel.app",
+  "deployment_id": "dpl_75GDPUFRrSmexVaBK8HS2Hk4ztRi",
+  "production_email_availability": {
+    "enabled": false,
+    "checked_on": "2026-11-17"
+  },
+  "activation_followup": {
+    "date": "2026-11-17",
+    "user_report": "SMTP_PASSWORD saved and confirmed correct project/environment",
+    "observed_project_metadata": "Still four Production keys; SMTP_PASSWORD absent",
+    "observed_dashboard": "Original Add Environment Variable dialog still open; secret field has no value (boolean only checked; no credential read)",
+    "shared_check": "No linked shared variables and no available shared variables in team selector",
+    "related_apparel_project_check": "glorystarwear project has no mail environment variable names",
+    "action": "Redeploying unchanged, previously verified prebuilt production artifact; will retest live API. Correct input form is retained for private user handoff.",
+    "deployment": "https://glorystarwearing-7rl2kk83o-glorystarpack-s-projects.vercel.app",
+    "deployment_id": "dpl_75GDPUFRrSmexVaBK8HS2Hk4ztRi",
+    "ready_state": "READY",
+    "live_form_pages_verified": 25,
+    "api_availability": {
+      "enabled": false
+    },
+    "post_test": {
+      "requestId": "243d07fa-3c91-4d29-a68b-a1c2e67509d2",
+      "http_status": 503,
+      "error": "email_unavailable",
+      "smtp_send_attempted": false
+    },
+    "handoff": "Current user-facing browser tab switched from old localhost preview to the correct Vercel Secret/Production input form. Key prefilled; value verified empty using a boolean only."
+  },
+  "latest_private_configuration_check": {
+    "date": "2026-11-17",
+    "project": "glorystarwearing",
+    "team": "glorystarpack-s-projects",
+    "production_variable_names": [
+      "INQUIRY_EMAIL_ENABLED",
+      "SMTP_USER",
+      "SMTP_PORT",
+      "SMTP_HOST"
+    ],
+    "smtp_password_present": false,
+    "verification": "Fresh dashboard page and CLI production env response agree: four rows; no matching key. Account has one team.",
+    "public_endpoint": {
+      "enabled": false
+    },
+    "new_deployment_this_followup": false,
+    "reason": "No saved SMTP configuration change is present; waiting for required private credential before another deployment.",
+    "browser_mailbox_access": "Site-safety policy blocked tool access to mail.qiye.163.com; no alternate browser or indirect access attempted. Manual user login/code generation is required.",
+    "guide_source": "https://consumer.huawei.com/cn/support/content/zh-cn16081272/",
+    "safe_handoff": "Vercel Secret / Production / SMTP_PASSWORD form retained; request actual Save success/error message or step number, never a credential value."
+  },
+  "smtp_free_alternative_review": {
+    "date": "2026-11-17",
+    "provider": "FormSubmit",
+    "status": "prepared for user choice only; not enabled and no request sent",
+    "reason": "Production SMTP_PASSWORD still absent; email availability is false",
+    "processing": "Name, email and requirements would be processed by FormSubmit and retained 30 days according to its documentation. Explicit user selection requested before use.",
+    "activation": "First submission triggers a confirmation email to the recipient. Actual activation and inbox receipt must be verified.",
+    "documentation": [
+      "https://formsubmit.co/documentation",
+      "https://formsubmit.co/help",
+      "https://formsubmit.co/privacy.pdf"
+    ],
+    "draft_test_script": "/tmp/gsw-formsubmit-activation.mjs; protected by explicit approval flag; dry run made no network request",
+    "whatsapp": "retained regardless of chosen transport"
+  }
+}

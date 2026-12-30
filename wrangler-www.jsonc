@@ -1,0 +1,9 @@
+{
+  "name": "glorystarwearing-www",
+  "account_id": "788c4780c84ff8837372a4dd08a5ec9f",
+  "main": "server/cloudflare-www.mjs",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{"pattern": "www.glorystarwearing.com/*", "zone_name": "glorystarwearing.com"}]
+}

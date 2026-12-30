@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glorystarwearing",
+  "account_id": "788c4780c84ff8837372a4dd08a5ec9f",
+  "main": "server/cloudflare-worker.mjs",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{"pattern": "glorystarwearing.com/*", "zone_name": "glorystarwearing.com"}],
+  "assets": {
+    "directory": ".wrangler/deploy-assets",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/api"]
+  },
+  "vars": {
+    "INQUIRY_EMAIL_ENABLED": "false",
+    "SMTP_HOST": "smtp.qiye.163.com",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "kevin@glorystarwears.com"
+  },
+  "observability": {"enabled": true, "head_sampling_rate": 0.1}
+}

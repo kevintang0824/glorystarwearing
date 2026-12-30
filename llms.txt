@@ -62,3 +62,12 @@ This file is a navigation summary. The linked public pages contain the full cont
 - Canonical HTML sitemap: https://glorystarwearing.com/sitemap.xml
 - Multilingual sitemap: https://glorystarwearing.com/sitemap-multilingual.xml
 - Robots policy: https://glorystarwearing.com/robots.txt
+
+## Sample evaluation field notes
+
+- Opacity review conditions and sample approval: https://glorystarwearing.com/blog/2026-11-27-check-leggings-opacity-before-sample-approval/
+- Waistband movement and loaded-pocket review: https://glorystarwearing.com/blog/2026-11-27-leggings-waistband-pocket-fit-checklist/
+- Pilling observations, wear-and-care records and evidence limits: https://glorystarwearing.com/blog/2026-11-27-review-leggings-pilling-before-bulk-order/
+- Downloadable leggings sample scorecard: https://glorystarwearing.com/assets/buyer-briefs/leggings-sample-scorecard.csv
+
+These are proposed buyer evaluation workflows, not laboratory test standards, product test results or guarantees. Public community discussions are qualitative topic signals only.

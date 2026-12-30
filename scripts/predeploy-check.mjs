@@ -20,6 +20,11 @@ const run = (command, args) => {
 
 run(process.execPath, ["scripts/seo-audit.mjs"]);
 run(process.execPath, ["--test", "scripts/product-editorial.test.mjs"]);
+run(process.execPath, ["--test", "scripts/inquiry-flow.test.mjs", "scripts/inquiry-email.test.mjs", "scripts/inquiry-client.test.mjs", "scripts/privacy-controls.test.mjs"]);
+run(process.execPath, ["--check", "assets/inquiry-email.js"]);
+run(process.execPath, ["--check", "assets/buyer-journey.js"]);
+run(process.execPath, ["--test", "scripts/leggings-inquiry.test.mjs"]);
+run(process.execPath, ["--test", "scripts/commercial-inquiry.test.mjs"]);
 run(process.execPath, ["--check", "scripts/seo-audit.mjs"]);
 run(process.execPath, ["--check", "scripts/production-seo-check.mjs"]);
 run(process.execPath, ["--check", "scripts/postbuild-check.mjs"]);

@@ -1,6 +1,6 @@
 # Daily Reddit blog publishing
 
-The Daily Reddit blog GitHub Actions workflow runs at 09:00 Asia/Shanghai (01:00 UTC). GitHub scheduled runs are best effort and may start a little later.
+The Daily Reddit blog schedule is paused (since 2026-10-28). The retained workflow is manual-only and still targets the former Vercel host. Production moved to Cloudflare on 2026-11-25; migrate and validate the publishing steps before running or restoring that workflow.
 
 Each run reads weekly top posts from activewear, yoga, apparel-startup, clothing-startup, and small-business communities. It selects recent activewear product discussions, then uses the OpenAI Responses API to write one original English article around an approved site keyword. The article links to its Reddit sources and a relevant Glory Star Wear guide.
 
@@ -21,3 +21,15 @@ The empty blog archive remains `noindex,follow` and is omitted from the release 
 - Articles paraphrase themes, omit usernames, and link to public source threads.
 - The generator rejects unsupported company facts and specific performance claims.
 - SEO keywords come from the site's activewear topic map; each article links to its matching guide.
+
+## Reviewed content packet — 2026-11-27
+
+Three reviewed articles and their public discussion references are retained in `catalog-data/reviewed-blog-2026-11-27.json`. Render without network requests using:
+
+```sh
+node scripts/render-reviewed-blog.mjs catalog-data/reviewed-blog-2026-11-27.json
+```
+
+This is idempotent for identical content and rejects overwriting different article HTML. It preserves other manifest entries, regenerates the archive, and links the articles to a downloadable sample scorecard. Unknown Reddit scores are omitted. Publication dates are recorded as calendar dates, rather than an invented future time.
+
+The Cloudflare SEO release overlays only the reviewed blog, scorecard, homepage discovery link, sitemap and navigation summary onto the retained production assets. Internal research files stay outside the public bundle. `scripts/indexnow-submit.mjs` includes published blog manifest URLs and checks the live sitemap before submitting; acceptance is not indexing evidence.

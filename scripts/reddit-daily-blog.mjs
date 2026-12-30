@@ -207,13 +207,12 @@ function validate(draft, candidates) {
   return { ...draft, title, description, slug, keyword, words };
 }
 
-function articleHtml(draft, date, sources) {
-  const published = date + "T09:00:00+08:00";
+export function articleHtml(draft, date, sources, published = date + "T09:00:00+08:00") {
   const canonical = origin + "/blog/" + date + "-" + draft.slug + "/";
   const sectionHtml = draft.sections.map((section) => "<section><h2>" + escapeHtml(section.heading) + "</h2>" + section.paragraphs.map((text) => "<p>" + escapeHtml(text) + "</p>").join("") + "</section>").join("");
   const faqHtml = draft.faqs.map((faq) => "<details><summary>" + escapeHtml(faq.question) + "</summary><p>" + escapeHtml(faq.answer) + "</p></details>").join("");
-  const citationHtml = sources.map((source) => "<li><a rel=\"nofollow noopener noreferrer\" href=\"" + escapeHtml(source.url) + "\">" + escapeHtml(source.title) + "</a> · r/" + escapeHtml(source.subreddit) + " · " + source.score + " points</li>").join("");
-  const relatedHtml = "<a href=\"" + draft.keyword.route + "\">Related manufacturing guide</a> · <a href=\"/activewear-manufacturing-guides/\">All manufacturing guides</a>";
+  const citationHtml = sources.map((source) => "<li><a rel=\"nofollow noopener noreferrer\" href=\"" + escapeHtml(source.url) + "\">" + escapeHtml(source.title) + "</a> · r/" + escapeHtml(source.subreddit) + (Number.isFinite(source.score) ? " · " + source.score + " points" : "") + "</li>").join("");
+  const relatedHtml = "<a href=\"" + escapeHtml(draft.keyword.route) + "\">Related manufacturing guide</a> · <a href=\"/activewear-manufacturing-guides/\">All manufacturing guides</a>" + (draft.sampleChecklist ? " · <a download href=\"/assets/buyer-briefs/leggings-sample-scorecard.csv\">Download the leggings sample scorecard (CSV)</a>" : "");
   const organization = organizationNode();
   const schema = JSON.stringify({
     "@context": "https://schema.org",
@@ -246,7 +245,7 @@ function articleHtml(draft, date, sources) {
   });
 }
 
-function renderIndex(posts) {
+export function renderIndex(posts) {
   const postList = "<ul>" + posts.map((post) => "<li><time datetime=\"" + escapeHtml(post.date) + "\">" + escapeHtml(post.date) + "</time> · " +
     escapeHtml(post.primaryKeyword) + "<h2><a href=\"" + escapeHtml(post.path) + "\">" +
     escapeHtml(post.title) + "</a></h2><p>" + escapeHtml(post.excerpt) + "</p></li>").join("") + "</ul>";
@@ -310,7 +309,9 @@ async function main() {
   console.log("Published " + post.path + "; keyword: " + post.primaryKeyword + "; Reddit sources: " + sources.length + ".");
 }
 
-main().catch((error) => {
-  console.error("Daily Reddit blog failed: " + error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  main().catch((error) => {
+    console.error("Daily Reddit blog failed: " + error.message);
+    process.exitCode = 1;
+  });
+}

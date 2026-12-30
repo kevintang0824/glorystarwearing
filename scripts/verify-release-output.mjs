@@ -1,3 +1,4 @@
+import { measurementId, privacyScript, inquiryEmailScript } from './analytics-config.mjs';
 import fs from "node:fs";
 import zlib from "node:zlib";
 import { productEditorial, renderProductEditorial } from "./product-editorial.mjs";
@@ -12,6 +13,34 @@ const publicRoot = path.join(root, "public");
 const failures = [];
 const productSnapshot = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,"catalog-data/multilingual-catalog.json.gz"))));
 const fail = (message) => failures.push(message);
+const redirects = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects
+  .filter(rule => !rule.has && rule.source.startsWith('/') && rule.destination.startsWith('/'));
+const redirectTargets = new Map(redirects.map(rule => [rule.source, rule.destination]));
+const missingPageLinks = new Map();
+const pageExists = route => fs.existsSync(path.join(publicRoot, route, 'index.html')) ||
+  (route === '/blog/' && fs.existsSync(path.join(root, 'blog/index.html'))); // Packaged by the blog overlay.
+const verifyPageLinks = (html, label) => {
+  const base = new URL(label === 'index.html' ? '/' : '/' + label.replace(/index\.html$/, ''), 'https://glorystarwearing.com');
+  for (const match of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+    let target;
+    try { target = new URL(match[1].replace(/&amp;/g, '&'), base); } catch { continue; }
+    if (target.origin !== base.origin || !target.pathname.endsWith('/')) continue;
+    const route = target.pathname;
+    if (!pageExists(route) && !pageExists(redirectTargets.get(route) || '/__missing__/')) {
+      if (!missingPageLinks.has(route)) missingPageLinks.set(route, label);
+    }
+  }
+};
+const verifyAnalytics = (html,label) => {
+  const tags = [...html.matchAll(/<script\b[^>]*src=["']\/assets\/privacy-controls\.js[^"']*["'][^>]*>/gi)].map(match => match[0]);
+  if (tags.length !== 1 || !tags[0].includes(`src="${privacyScript}"`) || !tags[0].includes(`data-measurement-id="${measurementId}"`)) fail(`Incorrect analytics target: ${label}`);
+  const handlers = [...html.matchAll(/<script\b[^>]*src=["'](\/assets\/seo-pages\.js[^"']*)["'][^>]*>/gi)];
+  if (handlers.some(match => match[1] !== '/assets/seo-pages.js?v=20261109-2')) fail(`Stale inquiry handler version: ${label}`);
+  if (/<form\b[^>]*(?:data-whatsapp-form|data-commercial-inquiry|data-leggings-inquiry|data-native-inquiry|class="elementor-form")/.test(html)) {
+    const emailScripts = [...html.matchAll(/<script\b[^>]*src=["'](\/assets\/inquiry-email\.js[^"']*)["'][^>]*>/gi)];
+    if (emailScripts.length !== 1 || emailScripts[0][1] !== inquiryEmailScript) fail(`Missing or stale automatic inquiry email integration: ${label}`);
+  }
+};
 
 const listFiles = (directory) => {
   const files = [];
@@ -152,7 +181,7 @@ for (const internal of [".turbo", ".wrangler"]) {
   if (fs.existsSync(path.join(publicRoot, internal))) fail(`Release leaks internal build directory public/${internal}.`);
 }
 
-for (const relative of ["assets/multilingual.js", "assets/multilingual.css", "assets/localized-site.js", "assets/localized-site.css", "assets/privacy-controls.js"]) {
+for (const relative of ["assets/multilingual.js", "assets/multilingual.css", "assets/localized-site.js", "assets/localized-site.css", "assets/privacy-controls.js", "assets/inquiry-email.js", "assets/buyer-journey.js", "assets/seo-pages.js", "assets/leggings-landing.css", "assets/leggings-inquiry.js", "assets/commercial-landing.css", "assets/commercial-inquiry.js"]) {
   const source = path.join(root, relative);
   const output = path.join(publicRoot, relative);
   if (!fs.existsSync(output) || !fs.readFileSync(source).equals(fs.readFileSync(output))) {
@@ -182,6 +211,8 @@ for (const relative of canonicalPages(publicRoot)) {
   }
   if (!page.includes('data-language="fr"')) fail(`Missing native language links in ${relative}.`);
   if (relative === "404.html") continue;
+  verifyAnalytics(page, relative);
+  verifyPageLinks(page, relative);
   // Held editorial pages are compared with their validated translation source,
   // while every other page must still match the current English structure.
   for (const language of languages.slice(1)) {
@@ -190,6 +221,8 @@ for (const relative of canonicalPages(publicRoot)) {
     const translatedPath = path.join(publicRoot, language.prefix, relative);
     if (!fs.existsSync(translatedPath)) { fail(`Missing language page ${language.prefix}/${relative}`); continue; }
     const localized = fs.readFileSync(translatedPath, "utf8");
+    verifyAnalytics(localized, `${language.prefix}/${relative}`);
+    verifyPageLinks(localized, `${language.prefix}/${relative}`);
     if (authored && localized !== authored.html) fail(`Stale authored editorial page: ${language.prefix}/${relative}`);
     for (const tag of ["section", "article", "img", "form", "input", "textarea", "details", "figure"]) {
       const sourceCount = (translationSource.match(new RegExp(`<${tag}\\b`, "gi")) || []).length;
@@ -216,6 +249,8 @@ for (const relative of Object.keys(productEditorial)) {
   const actual = fs.readFileSync(path.join(publicRoot, relative), "utf8");
   if (actual !== renderProductEditorial(relative, productSnapshot.files[relative])) fail(`Stale authored product detail: ${relative}`);
 }
+
+for (const [route, label] of missingPageLinks) fail(`Broken internal page link: ${route} from ${label}`);
 
 if (failures.length) {
   for (const message of failures) console.error(`ERROR: ${message}`);
