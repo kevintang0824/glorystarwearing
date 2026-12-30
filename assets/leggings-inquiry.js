@@ -14,7 +14,38 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch { /* Contact actions work without analytics or browser storage. */ }
   };
-  let started = false, pending = false;
+  let started = false, pending = false, fallbackLink = null;
+  const openWhatsAppFallback = target => {
+    if (fallbackLink) { fallbackLink.hidden = true; fallbackLink.removeAttribute('href'); }
+    let popup;
+    try {
+      popup = window.open('', '_blank');
+      if (popup && !popup.closed) {
+        popup.opener = null;
+        popup.location.replace(target);
+        return;
+      }
+    } catch {
+      try { popup?.close(); } catch { /* Browser may block access. */ }
+    }
+    if (typeof document.createElement === 'function' && typeof form.append === 'function') {
+      if (!fallbackLink) {
+        fallbackLink = document.createElement('a');
+        fallbackLink.className = 'form-note';
+        fallbackLink.setAttribute?.('data-gsw-whatsapp-fallback', '');
+        fallbackLink.target = '_blank';
+        fallbackLink.rel = 'noopener noreferrer';
+        fallbackLink.textContent = french ? 'Ouvrir WhatsApp dans un nouvel onglet' : 'Open WhatsApp in a new tab';
+        form.append(fallbackLink);
+        const hideFallback = () => { fallbackLink.hidden = true; fallbackLink.removeAttribute('href'); };
+        form.addEventListener('input', hideFallback);
+        form.addEventListener('change', hideFallback);
+      }
+      fallbackLink.href = target;
+      fallbackLink.hidden = false;
+      fallbackLink.focus?.();
+    }
+  };
   form.addEventListener('input', () => {
     if (started) return;
     try { if (localStorage.getItem('gsw_analytics_consent') !== 'accepted') return; } catch { return; }
@@ -49,7 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
     track('whatsapp_draft_opened', { project_route:route.value || 'unspecified' });
     status.textContent = french ? 'Brouillon préparé. Vérifiez-le et envoyez-le dans WhatsApp. Vos informations restent dans ce formulaire.' : 'Draft prepared. Review and send it in WhatsApp. Your details remain in this form.';
     try {
-      window.GSWInquiry.openWhatsApp(form, target);
+      if (typeof window.GSWInquiry?.openWhatsApp === 'function') {
+        window.GSWInquiry.openWhatsApp(form, target);
+      } else {
+        openWhatsAppFallback(target);
+      }
     } finally {
       pending = false;
       submit.disabled = false;

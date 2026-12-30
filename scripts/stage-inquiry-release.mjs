@@ -3,11 +3,12 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { inquiryScriptVersion, inquiryScripts } from './analytics-config.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const origin = 'https://glorystarwearing.com';
-const version = '20261230-inquiry';
-const assets = ['inquiry-email', 'seo-pages', 'commercial-inquiry', 'leggings-inquiry', 'localized-site'];
+const version = inquiryScriptVersion;
+const assets = Object.keys(inquiryScripts);
 const languages = ['', 'fr', 'es', 'pt', 'ru', 'zh-cn'];
 const baseline = {
   'sitemap.xml': 'dae0250c14505c35530789acd7f268d3c17db22dbf978f8f920885c5ad8c4960',
@@ -29,7 +30,50 @@ export function updateHomeDraft(html) {
   const inline = /const whatsappWindow = window\.open\("", "_blank"\);\s*if \(whatsappWindow\) \{\s*whatsappWindow\.opener = null;\s*whatsappWindow\.location\.replace\(whatsappUrl\);\s*window\.setTimeout\(releaseForm, 2500\);\s*\} else \{\s*window\.location\.assign\(whatsappUrl\);\s*\}/g;
   const replacement = [
     'try {',
-    '\t\t\t\twindow.GSWInquiry.openWhatsApp(form, whatsappUrl);',
+    '\t\t\t\tif (typeof window.GSWInquiry?.openWhatsApp === "function") {',
+    '\t\t\t\t\twindow.GSWInquiry.openWhatsApp(form, whatsappUrl);',
+    '\t\t\t\t} else {',
+    '\t\t\t\t\tlet link = form.querySelector("a[data-gsw-whatsapp-fallback]");',
+    '\t\t\t\t\tif (link) { link.hidden = true; link.removeAttribute("href"); }',
+    '\t\t\t\t\tlet popup;',
+    '\t\t\t\t\tlet opened = false;',
+    '\t\t\t\t\ttry {',
+    '\t\t\t\t\t\tpopup = window.open("", "_blank");',
+    '\t\t\t\t\t\tif (popup && !popup.closed) {',
+    '\t\t\t\t\t\t\tpopup.opener = null;',
+    '\t\t\t\t\t\t\tpopup.location.replace(whatsappUrl);',
+    '\t\t\t\t\t\t\topened = true;',
+    '\t\t\t\t\t\t}',
+    '\t\t\t\t\t} catch {',
+    '\t\t\t\t\t\ttry { popup?.close(); } catch { /* Browser may block access. */ }',
+    '\t\t\t\t\t}',
+    '\t\t\t\t\tif (!opened && typeof document.createElement === "function" && typeof form.append === "function") {',
+    '\t\t\t\t\t\tif (!link) {',
+    '\t\t\t\t\t\t\tconst labels = {',
+    '\t\t\t\t\t\t\t\ten: "Open WhatsApp in a new tab",',
+    '\t\t\t\t\t\t\t\tfr: "Ouvrir WhatsApp dans un nouvel onglet",',
+    '\t\t\t\t\t\t\t\tes: "Abrir WhatsApp en una pestaña nueva",',
+    '\t\t\t\t\t\t\t\tpt: "Abrir WhatsApp num novo separador",',
+    '\t\t\t\t\t\t\t\tru: "Открыть WhatsApp в новой вкладке",',
+    '\t\t\t\t\t\t\t\t"zh-cn": "在新标签页打开 WhatsApp"',
+    '\t\t\t\t\t\t\t};',
+    '\t\t\t\t\t\t\tconst lang = (document.documentElement?.lang || "en").toLowerCase().replace(/^en-.+$/, "en");',
+    '\t\t\t\t\t\t\tlink = document.createElement("a");',
+    '\t\t\t\t\t\t\tlink.className = "form-note";',
+    '\t\t\t\t\t\t\tlink.setAttribute("data-gsw-whatsapp-fallback", "");',
+    '\t\t\t\t\t\t\tlink.target = "_blank";',
+    '\t\t\t\t\t\t\tlink.rel = "noopener noreferrer";',
+    '\t\t\t\t\t\t\tlink.textContent = labels[lang] || labels.en;',
+    '\t\t\t\t\t\t\tform.append(link);',
+    '\t\t\t\t\t\t\tconst hideFallback = function () { link.hidden = true; link.removeAttribute("href"); };',
+    '\t\t\t\t\t\t\tform.addEventListener("input", hideFallback);',
+    '\t\t\t\t\t\t\tform.addEventListener("change", hideFallback);',
+    '\t\t\t\t\t\t}',
+    '\t\t\t\t\t\tlink.href = whatsappUrl;',
+    '\t\t\t\t\t\tlink.hidden = false;',
+    '\t\t\t\t\t\tlink.focus?.();',
+    '\t\t\t\t\t}',
+    '\t\t\t\t}',
     '\t\t\t} finally {',
     '\t\t\t\treleaseForm();',
     '\t\t\t}',

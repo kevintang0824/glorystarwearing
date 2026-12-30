@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { inquiryEmailScript, inquiryScripts, inquiryScriptVersion } from "./analytics-config.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const failures = [];
@@ -20,9 +21,15 @@ const run = (command, args) => {
 
 run(process.execPath, ["scripts/seo-audit.mjs"]);
 run(process.execPath, ["--test", "scripts/product-editorial.test.mjs"]);
-run(process.execPath, ["--test", "scripts/inquiry-flow.test.mjs", "scripts/inquiry-email.test.mjs", "scripts/inquiry-client.test.mjs", "scripts/privacy-controls.test.mjs"]);
+run(process.execPath, ["--test", "scripts/inquiry-flow.test.mjs", "scripts/inquiry-email.test.mjs", "scripts/inquiry-client.test.mjs", "scripts/inquiry-fallback-and-version.test.mjs", "scripts/cloudflare-worker.test.mjs", "scripts/privacy-controls.test.mjs"]);
 run(process.execPath, ["--check", "assets/inquiry-email.js"]);
 run(process.execPath, ["--check", "assets/buyer-journey.js"]);
+run(process.execPath, ["--check", "assets/commercial-inquiry.js"]);
+run(process.execPath, ["--check", "assets/leggings-inquiry.js"]);
+run(process.execPath, ["--check", "server/cloudflare-worker.mjs"]);
+run(process.execPath, ["--check", "server/inquiry.mjs"]);
+run(process.execPath, ["--check", "server/inquiry-outbox.mjs"]);
+run(process.execPath, ["--check", "scripts/stage-inquiry-release.mjs"]);
 run(process.execPath, ["--test", "scripts/leggings-inquiry.test.mjs"]);
 run(process.execPath, ["--test", "scripts/commercial-inquiry.test.mjs"]);
 run(process.execPath, ["--check", "scripts/seo-audit.mjs"]);
@@ -47,17 +54,58 @@ run(process.execPath, ["--check", "assets/localized-site.js"]);
 run("xmllint", ["--noout", "sitemap.xml"]);
 run("git", ["diff", "--check"]);
 
-const sharedFormHandler = fs.readFileSync(path.join(root, "assets/seo-pages.js"), "utf8");
-const homepageHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const [label, source] of [["shared quote handler", sharedFormHandler], ["homepage inquiry handler", homepageHtml]]) {
+const inquiryHelperSource = fs.readFileSync(path.join(root, "assets/inquiry-email.js"), "utf8");
+if (/window\.open\s*\([^)]*,\s*["']_blank["']\s*,/i.test(inquiryHelperSource)) {
+  fail("shared inquiry helper must not infer popup success from window.open when noopener-style features can force a null return.");
+} else if (
+  !/window\.GSWInquiry\s*=/.test(inquiryHelperSource) ||
+  !/openWhatsApp\s*\(/.test(inquiryHelperSource) ||
+  !/window\.open\s*\(\s*["']["']\s*,\s*["']_blank["']\s*\)/i.test(inquiryHelperSource) ||
+  !/\.opener\s*=\s*null/i.test(inquiryHelperSource) ||
+  !/\.location\.replace\s*\(/i.test(inquiryHelperSource) ||
+  !/rel\s*=\s*["']noopener noreferrer["']/i.test(inquiryHelperSource)
+) {
+  fail("shared inquiry helper (assets/inquiry-email.js) is missing the governed single-navigation WhatsApp window and blocked-popup fallback pattern.");
+} else pass("shared inquiry helper single-navigation and blocked-popup fallback guard");
+
+const whatsappHandlers = [
+  ["shared quote handler", "assets/seo-pages.js", "dataset"],
+  ["homepage inquiry handler", "index.html", "dataset"],
+  ["commercial landing inquiry handler", "assets/commercial-inquiry.js", "pending"],
+  ["leggings landing inquiry handler", "assets/leggings-inquiry.js", "pending"],
+  ["localized native inquiry handler", "assets/localized-site.js", "dataset"],
+];
+for (const [label, relativePath, lockKind] of whatsappHandlers) {
+  const source = fs.readFileSync(path.join(root, relativePath), "utf8");
   if (/window\.open\s*\([^)]*,\s*["']_blank["']\s*,/i.test(source)) {
     fail(`${label} must not infer popup success from window.open when noopener-style features can force a null return.`);
-  } else if (!/window\.open\s*\(\s*["']["']\s*,\s*["']_blank["']\s*\)/i.test(source) || !/\.opener\s*=\s*null/i.test(source)) {
-    fail(`${label} is missing the governed single-navigation WhatsApp window pattern.`);
-  } else pass(`${label} single-navigation guard`);
-  if (!/dataset\.submitting/i.test(source) || !/disabled\s*=\s*true/i.test(source)) fail(`${label} is missing duplicate-submit protection.`);
+  } else if (
+    !/typeof\s+window\.GSWInquiry\?\.openWhatsApp\s*===\s*["']function["']/.test(source) ||
+    !/window\.GSWInquiry\.openWhatsApp\s*\(/.test(source) ||
+    !/window\.open\s*\(\s*["']["']\s*,\s*["']_blank["']\s*\)/i.test(source) ||
+    !/\.opener\s*=\s*null/i.test(source) ||
+    !/\.location\.replace\s*\(/i.test(source) ||
+    !/noopener noreferrer/i.test(source)
+  ) {
+    fail(`${label} is missing the governed GSWInquiry delegation or single-navigation WhatsApp load-failure fallback pattern.`);
+  } else pass(`${label} governed delegation and load-failure fallback guard`);
+  const hasDuplicateGuard = lockKind === "dataset"
+    ? /dataset\.submitting/i.test(source) && /disabled\s*=\s*true/i.test(source)
+    : /\bpending\s*=\s*true/i.test(source) && /disabled\s*=\s*true/i.test(source);
+  if (!hasDuplicateGuard) fail(`${label} is missing duplicate-submit protection.`);
   else pass(`${label} duplicate-submit guard`);
 }
+
+const stageScriptSource = fs.readFileSync(path.join(root, "scripts/stage-inquiry-release.mjs"), "utf8");
+if (
+  !/inquiryScriptVersion/.test(stageScriptSource) ||
+  !/typeof\s+window\.GSWInquiry\?\.openWhatsApp\s*===\s*["']function["']/.test(stageScriptSource) ||
+  !/window\.open\s*\(\s*["']["']\s*,\s*["']_blank["']\s*\)/.test(stageScriptSource) ||
+  !/\.opener\s*=\s*null/.test(stageScriptSource) ||
+  !/noopener noreferrer/.test(stageScriptSource)
+) {
+  fail("scripts/stage-inquiry-release.mjs must keep inquiryScriptVersion and the governed GSWInquiry homepage fallback aligned.");
+} else pass("staged inquiry release version and homepage fallback alignment");
 
 const vercelPath = path.join(root, "vercel.json");
 try {
@@ -250,13 +298,15 @@ else {
 const htmlFiles = [];
 const walk = (directory) => {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if ([".catalog-build", ".git", ".vercel", "public"].includes(entry.name)) continue;
+    if ([".catalog-build", ".git", ".vercel", ".wrangler", "node_modules", "public"].includes(entry.name)) continue;
     const entryPath = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(entryPath);
     else if (entry.name.endsWith(".html")) htmlFiles.push(entryPath);
   }
 };
 walk(root);
+const staleInquiryScripts = [];
+const formPagesMissingInquiryEmail = [];
 for (const htmlPath of htmlFiles) {
   const html = fs.readFileSync(htmlPath, "utf8");
   const label = path.relative(root, htmlPath);
@@ -264,8 +314,23 @@ for (const htmlPath of htmlFiles) {
   if (/\b(?:spark|sparky|sparkle)\b|cropped-16-scaled-1|YUmxDWR9iaA/i.test(html)) fail(`${label} still contains a legacy Spark brand reference or asset.`);
   if (/https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?/i.test(html)) fail(`${label} contains a local development URL.`);
   if (/rel=["']canonical["'][^>]+href=["']https:\/\/www\.glorystarwearing\.com/i.test(html)) fail(`${label} uses www in its canonical.`);
+  if (!label.startsWith(`products${path.sep}`)) {
+    for (const [name, expectedSrc] of Object.entries(inquiryScripts)) {
+      const pattern = new RegExp(`<script\\b[^>]*src=["'](\\/assets\\/${name}\\.js(?:\\?[^"']*)?)["'][^>]*>`, "gi");
+      for (const match of html.matchAll(pattern)) {
+        if (match[1] !== expectedSrc) staleInquiryScripts.push(`${label}: ${match[1]} (expected ${expectedSrc})`);
+      }
+    }
+    if (/<form\b[^>]*(?:data-whatsapp-form|data-commercial-inquiry|data-leggings-inquiry|data-native-inquiry|class=["'][^"']*elementor-form)/i.test(html)) {
+      if (!html.includes(`src="${inquiryEmailScript}"`)) formPagesMissingInquiryEmail.push(label);
+    }
+  }
 }
 if (!failures.some((message) => /source domain|legacy Spark|development URL|uses www/.test(message))) pass("No source-domain, legacy-brand, localhost or www-canonical leaks");
+if (staleInquiryScripts.length) fail(`Source HTML contains stale inquiry script versions (expected ?v=${inquiryScriptVersion}): ${staleInquiryScripts.slice(0, 15).join("; ")}`);
+else pass(`Governed inquiry script version (?v=${inquiryScriptVersion}) aligned across all source HTML and templates`);
+if (formPagesMissingInquiryEmail.length) fail(`Source inquiry form pages missing ${inquiryEmailScript}: ${formPagesMissingInquiryEmail.join(", ")}`);
+else pass("All source inquiry form pages include governed inquiry-email.js version");
 
 console.log(`Predeploy checks passed: ${checks.length}`);
 if (failures.length) {

@@ -2545,7 +2545,50 @@ class="post-11 page type-page status-publish has-post-thumbnail ast-article-sing
 
 			const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
 			try {
-				window.GSWInquiry.openWhatsApp(form, whatsappUrl);
+				if (typeof window.GSWInquiry?.openWhatsApp === "function") {
+					window.GSWInquiry.openWhatsApp(form, whatsappUrl);
+				} else {
+					let link = form.querySelector("a[data-gsw-whatsapp-fallback]");
+					if (link) { link.hidden = true; link.removeAttribute("href"); }
+					let popup;
+					let opened = false;
+					try {
+						popup = window.open("", "_blank");
+						if (popup && !popup.closed) {
+							popup.opener = null;
+							popup.location.replace(whatsappUrl);
+							opened = true;
+						}
+					} catch {
+						try { popup?.close(); } catch { /* Browser may block access. */ }
+					}
+					if (!opened && typeof document.createElement === "function" && typeof form.append === "function") {
+						if (!link) {
+							const labels = {
+								en: "Open WhatsApp in a new tab",
+								fr: "Ouvrir WhatsApp dans un nouvel onglet",
+								es: "Abrir WhatsApp en una pestaña nueva",
+								pt: "Abrir WhatsApp num novo separador",
+								ru: "Открыть WhatsApp в новой вкладке",
+								"zh-cn": "在新标签页打开 WhatsApp"
+							};
+							const lang = (document.documentElement?.lang || "en").toLowerCase().replace(/^en-.+$/, "en");
+							link = document.createElement("a");
+							link.className = "form-note";
+							link.setAttribute("data-gsw-whatsapp-fallback", "");
+							link.target = "_blank";
+							link.rel = "noopener noreferrer";
+							link.textContent = labels[lang] || labels.en;
+							form.append(link);
+							const hideFallback = function () { link.hidden = true; link.removeAttribute("href"); };
+							form.addEventListener("input", hideFallback);
+							form.addEventListener("change", hideFallback);
+						}
+						link.href = whatsappUrl;
+						link.hidden = false;
+						link.focus?.();
+					}
+				}
 			} finally {
 				releaseForm();
 			}

@@ -8,8 +8,8 @@ const source=fs.readFileSync(new URL('../assets/commercial-inquiry.js',import.me
 const pages=['private-label-activewear','sports-bra-manufacturer','gym-wear-manufacturer','yoga-wear-manufacturer','activewear-sets-manufacturer'];
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
 const readPage=page=>fs.readFileSync(new URL(`../${page}/index.html`,import.meta.url),'utf8');
-function fixture(page,{consent='accepted',valid=true,popup=true}={}) {
-  const html=readPage(page),events=[],navigations=[],listeners={},clicks={};
+function fixture(page,{consent='accepted',valid=true,popup=true,loadHelper=true,openThrows=false}={}) {
+  const html=readPage(page),events=[],navigations=[],listeners={},clicks={},fallbackLinks=[];
   const settings=html.match(/<form\b[^>]*data-commercial-inquiry[^>]*>/)[0];
   const attrs=Object.fromEntries([...settings.matchAll(/data-([a-z-]+)="([^"]*)"/g)].map(m=>[m[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),decode(m[2])]));
   const select=(id,label)=>({dataset:{label},value:'',get selectedIndex(){return this.options.findIndex(o=>o.value===this.value);},options:[...html.match(new RegExp(`<select id="${id}"[^>]*>(.*?)</select>`,'s'))[1].matchAll(/<option value="([^"]*)"(?: data-source="([^"]*)")?>(.*?)<\/option>/g)].map(m=>({value:m[1],text:decode(m[3]),dataset:{source:m[2]}}))});
@@ -20,14 +20,16 @@ function fixture(page,{consent='accepted',valid=true,popup=true}={}) {
   const unit=html.includes('id="commercial-unit"')?select('commercial-unit','Quantity unit'):null;
   if(unit) fields.push(unit);
   const submit={disabled:true},email={disabled:true,addEventListener(_,fn){clicks.email=fn;}},status={textContent:''};
-  const form={dataset:attrs,reportValidity:()=>valid,addEventListener(event,fn){listeners[event]=fn;},querySelector(selector){return {'[data-field="style"]':style,'[data-field="route"]':route,'[type="submit"]':submit,'[data-email-draft]':email,'[role="status"]':status}[selector];},querySelectorAll:()=>fields};
+  const form={dataset:attrs,reportValidity:()=>valid,addEventListener(event,fn){(listeners[event]||=[]).push(fn);},append(link){fallbackLinks.push(link);},querySelector(selector){return {'[data-field="style"]':style,'[data-field="route"]':route,'[type="submit"]':submit,'[data-email-draft]':email,'[role="status"]':status}[selector];},querySelectorAll:()=>fields};
   const link={dataset:{commercialStyle:style.options[1].value,buyerAction:'quote_start_click'},addEventListener(_,fn){clicks.style=fn;}};
   const custom={dataset:{inquiryRoute:'custom-design',buyerAction:'quote_start_click'},addEventListener(_,fn){clicks.custom=fn;}};
-  const window={location:{origin:'https://glorystarwearing.com',pathname:`/${page}/`,assign:url=>navigations.push(url)},gtag:(...args)=>events.push(args),open:()=>popup?{opener:{},location:{replace:url=>navigations.push(url)}}:null,setTimeout(){}};
-  const document={addEventListener:(_,fn)=>fn(),querySelector:()=>form,querySelectorAll:()=>[link,custom]};
-  const links = loadDraftHelper(window, form);
+  const window={location:{origin:'https://glorystarwearing.com',pathname:`/${page}/`,assign:url=>navigations.push(url)},gtag:(...args)=>events.push(args),open:()=>{if(openThrows) throw new Error('Simulated popup block');return popup?{opener:{},location:{replace:url=>navigations.push(url)}}:null;},setTimeout(){}};
+  const document={addEventListener:(_,fn)=>fn(),createElement:()=>({focus(){},setAttribute(){},removeAttribute(name){delete this[name];}}),querySelector:()=>form,querySelectorAll:()=>[link,custom]};
+  const links = loadHelper ? loadDraftHelper(window, form) : fallbackLinks;
   vm.runInNewContext(source,{document,window,localStorage:{getItem:()=>consent},encodeURIComponent});
-  return { links,attrs,events,navigations,listeners,clicks,style,route,submit,unit,pairing:pairingLabel?specific:null};
+  const dispatch=(name,arg)=>(listeners[name]||[]).forEach(fn=>fn(arg));
+  const compatListeners={input:arg=>dispatch('input',arg),change:arg=>dispatch('change',arg),submit:arg=>dispatch('submit',arg)};
+  return { links,attrs,events,navigations,listeners:compatListeners,clicks,style,route,submit,unit,pairing:pairingLabel?specific:null};
 }
 test('each commercial page preserves its product category, selected SKU, sourcing route and complete draft',()=>{
   for(const page of pages) {
@@ -90,4 +92,25 @@ test('set inquiries preserve each color and size pairing on its own line',()=>{
     assert.ok(draft.includes('Color and size pairings: '+pairingText));
     assert.doesNotMatch(JSON.stringify(f.events),/Black|Navy/);
   }
+});
+
+test('commercial landing forms fall back cleanly when GSWInquiry fails to load',()=>{
+  const allowed=fixture(pages[0],{loadHelper:false,popup:true,consent:'declined'});
+  allowed.listeners.submit({preventDefault(){}});
+  assert.equal(allowed.navigations.length,1);assert.equal(allowed.submit.disabled,false);
+  assert.match(allowed.navigations[0],/^https:\/\/wa\.me\/8618020755949\?/);
+
+  const blocked=fixture(pages[1],{loadHelper:false,popup:false,consent:'declined'});
+  blocked.listeners.submit({preventDefault(){}});
+  assert.equal(blocked.navigations.length,0);assert.equal(blocked.submit.disabled,false);
+  assert.equal(blocked.links.length,1);assert.equal(blocked.links[0].target,'_blank');
+  assert.equal(blocked.links[0].rel,'noopener noreferrer');
+  assert.match(blocked.links[0].href,/^https:\/\/wa\.me\/8618020755949\?/);
+  blocked.listeners.input();assert.equal(blocked.links[0].hidden,true);assert.equal(blocked.links[0].href,undefined);
+  blocked.listeners.submit({preventDefault(){}});assert.equal(blocked.links.length,1);assert.equal(blocked.links[0].hidden,false);
+
+  const throwing=fixture(pages[2],{loadHelper:false,openThrows:true,consent:'declined'});
+  throwing.listeners.submit({preventDefault(){}});
+  assert.equal(throwing.navigations.length,0);assert.equal(throwing.submit.disabled,false);
+  assert.equal(throwing.links.length,1);assert.match(throwing.links[0].href,/^https:\/\/wa\.me\/8618020755949\?/);
 });

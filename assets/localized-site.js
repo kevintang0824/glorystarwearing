@@ -67,6 +67,40 @@
   const form=document.querySelector('[data-native-inquiry]');
   if(form) {
     form.hidden=false;
+    let fallbackLink=null;
+    const openWhatsAppFallback=target=>{
+      if(fallbackLink) { fallbackLink.hidden=true; fallbackLink.removeAttribute('href'); }
+      let popup;
+      try {
+        popup=window.open('','_blank');
+        if(popup && !popup.closed) {
+          popup.opener=null;
+          popup.location.replace(target);
+          return;
+        }
+      } catch {
+        try { popup?.close(); } catch { /* Browser may block access. */ }
+      }
+      if(typeof document.createElement==='function' && typeof form.append==='function') {
+        if(!fallbackLink) {
+          const labels={en:'Open WhatsApp in a new tab',fr:'Ouvrir WhatsApp dans un nouvel onglet',es:'Abrir WhatsApp en una pestaña nueva',pt:'Abrir WhatsApp num novo separador',ru:'Открыть WhatsApp в новой вкладке','zh-cn':'在新标签页打开 WhatsApp'};
+          const lang=(config.code || document.documentElement?.lang || 'en').toLowerCase().replace(/^en-.+$/,'en');
+          fallbackLink=document.createElement('a');
+          fallbackLink.className='form-note';
+          fallbackLink.setAttribute?.('data-gsw-whatsapp-fallback','');
+          fallbackLink.target='_blank';
+          fallbackLink.rel='noopener noreferrer';
+          fallbackLink.textContent=labels[lang] || labels.en;
+          form.append(fallbackLink);
+          const hideFallback=()=>{ fallbackLink.hidden=true; fallbackLink.removeAttribute('href'); };
+          form.addEventListener('input',hideFallback);
+          form.addEventListener('change',hideFallback);
+        }
+        fallbackLink.href=target;
+        fallbackLink.hidden=false;
+        fallbackLink.focus?.();
+      }
+    };
     const query=new URLSearchParams(location.search);
     const sku=(query.get('sku')||'').slice(0,100);
     const product=(query.get('product')||'').slice(0,200);
@@ -87,7 +121,11 @@
       if(source) lines.push(`${u.source}: ${source}`);
       const url=`https://wa.me/8618020755949?text=${encodeURIComponent(lines.join('\n'))}`;
       try {
-        window.GSWInquiry.openWhatsApp(form,url);
+        if(typeof window.GSWInquiry?.openWhatsApp==='function') {
+          window.GSWInquiry.openWhatsApp(form,url);
+        } else {
+          openWhatsAppFallback(url);
+        }
       } finally {
         form.dataset.submitting='false';
         button.disabled=false;

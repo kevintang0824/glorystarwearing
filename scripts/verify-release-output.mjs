@@ -1,4 +1,4 @@
-import { measurementId, privacyScript, inquiryEmailScript } from './analytics-config.mjs';
+import { measurementId, privacyScript, inquiryEmailScript, inquiryScripts } from './analytics-config.mjs';
 import fs from "node:fs";
 import zlib from "node:zlib";
 import { productEditorial, renderProductEditorial } from "./product-editorial.mjs";
@@ -34,8 +34,10 @@ const verifyPageLinks = (html, label) => {
 const verifyAnalytics = (html,label) => {
   const tags = [...html.matchAll(/<script\b[^>]*src=["']\/assets\/privacy-controls\.js[^"']*["'][^>]*>/gi)].map(match => match[0]);
   if (tags.length !== 1 || !tags[0].includes(`src="${privacyScript}"`) || !tags[0].includes(`data-measurement-id="${measurementId}"`)) fail(`Incorrect analytics target: ${label}`);
-  const handlers = [...html.matchAll(/<script\b[^>]*src=["'](\/assets\/seo-pages\.js[^"']*)["'][^>]*>/gi)];
-  if (handlers.some(match => match[1] !== '/assets/seo-pages.js?v=20261109-2')) fail(`Stale inquiry handler version: ${label}`);
+  for (const [name, expectedSrc] of Object.entries(inquiryScripts)) {
+    const matches = [...html.matchAll(new RegExp(`<script\\b[^>]*src=["'](\\/assets\\/${name}\\.js[^"']*)["'][^>]*>`, 'gi'))];
+    if (matches.some(match => match[1] !== expectedSrc)) fail(`Stale ${name} script version: ${label}`);
+  }
   if (/<form\b[^>]*(?:data-whatsapp-form|data-commercial-inquiry|data-leggings-inquiry|data-native-inquiry|class="elementor-form")/.test(html)) {
     const emailScripts = [...html.matchAll(/<script\b[^>]*src=["'](\/assets\/inquiry-email\.js[^"']*)["'][^>]*>/gi)];
     if (emailScripts.length !== 1 || emailScripts[0][1] !== inquiryEmailScript) fail(`Missing or stale automatic inquiry email integration: ${label}`);
