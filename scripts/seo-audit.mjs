@@ -2,7 +2,7 @@ import { measurementId } from './analytics-config.mjs';
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(process.env.SEO_AUDIT_ROOT || path.resolve(import.meta.dirname, ".."));
 const htmlPath = path.join(root, "index.html");
 const html = fs.readFileSync(htmlPath, "utf8");
 
@@ -556,9 +556,14 @@ for (const pagePath of htmlFiles) {
   }
 }
 
-const catalogPagePath = path.join(root, "products", "index.html");
-const catalogIndexPath = path.join(root, "products", "catalog-index.json");
-const catalogManifestPath = path.join(root, "products", "catalog-manifest.json");
+const catalogBase = fs.existsSync(path.join(root, "products", "index.html"))
+  ? root
+  : fs.existsSync(path.join(root, "public", "products", "index.html"))
+    ? path.join(root, "public")
+    : root;
+const catalogPagePath = path.join(catalogBase, "products", "index.html");
+const catalogIndexPath = path.join(catalogBase, "products", "catalog-index.json");
+const catalogManifestPath = path.join(catalogBase, "products", "catalog-manifest.json");
 try {
   const catalogPage = fs.readFileSync(catalogPagePath, "utf8");
   const catalogBytes = fs.statSync(catalogPagePath).size;
@@ -580,7 +585,7 @@ try {
     add("error", "catalog-crawl-index", `Compact crawl index has ${crawlRoutes.length} links and ${new Set(crawlRoutes).size} unique routes; expected full feed parity.`);
   }
   for (const route of feedRoutes) {
-    const productPath = path.join(root, route.replace(/^\/|\/$/g, ""), "index.html");
+    const productPath = path.join(catalogBase, route.replace(/^\/|\/$/g, ""), "index.html");
     if (!fs.existsSync(productPath)) add("error", "catalog-feed-target", `${route}: catalog feed target is missing.`);
   }
   if (manifest.catalogIndexEntries !== 1002 || manifest.initialCatalogCards !== 24) {
@@ -666,7 +671,12 @@ if (!fs.existsSync(sitemapPath)) {
   for (const url of urls) {
     const pathname = new URL(url).pathname.replace(/^\/+|\/+$/g, "");
     const expected = pathname ? path.join(root, pathname, "index.html") : htmlPath;
-    if (!fs.existsSync(expected)) add("error", "sitemap-target", `${url} has no matching static HTML file.`);
+    const generated = (pathname === "products" || pathname.startsWith("products/"))
+      ? path.join(root, "public", pathname, "index.html")
+      : "";
+    if (!fs.existsSync(expected) && (!generated || !fs.existsSync(generated))) {
+      add("error", "sitemap-target", `${url} has no matching static HTML file.`);
+    }
   }
   for (const pagePath of noindexHtmlFiles) {
     const page = fs.readFileSync(pagePath, "utf8");

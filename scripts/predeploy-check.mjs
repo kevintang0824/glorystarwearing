@@ -185,7 +185,10 @@ else {
 }
 
 for (const route of ["products", "private-label-activewear", "about-glory-star-wear", "support", "contact-us", "request-a-quote"]) {
-  const pagePath = path.join(root, route, "index.html");
+  const sourcePath = path.join(root, route, "index.html");
+  const pagePath = route === "products" && !fs.existsSync(sourcePath)
+    ? path.join(root, "public", route, "index.html")
+    : sourcePath;
   if (!fs.existsSync(pagePath)) fail(`Primary navigation target is missing: /${route}/.`);
   else {
     const page = fs.readFileSync(pagePath, "utf8");

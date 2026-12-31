@@ -17,8 +17,20 @@ const redirects = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'ut
   .filter(rule => !rule.has && rule.source.startsWith('/') && rule.destination.startsWith('/'));
 const redirectTargets = new Map(redirects.map(rule => [rule.source, rule.destination]));
 const missingPageLinks = new Map();
+const blogOverlayRoutes = new Set(['/blog/']);
+try {
+  const posts = JSON.parse(fs.readFileSync(path.join(root, 'blog/posts.json'), 'utf8'));
+  if (Array.isArray(posts)) {
+    for (const post of posts) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(post?.date || '') && /^[a-z0-9-]+$/.test(post?.slug || '')) {
+        const route = `/blog/${post.date}-${post.slug}/`;
+        if (post.path === route) blogOverlayRoutes.add(route);
+      }
+    }
+  }
+} catch { /* Validated by the blog overlay and postbuild checks. */ }
 const pageExists = route => fs.existsSync(path.join(publicRoot, route, 'index.html')) ||
-  (route === '/blog/' && fs.existsSync(path.join(root, 'blog/index.html'))); // Packaged by the blog overlay.
+  (blogOverlayRoutes.has(route) && fs.existsSync(path.join(root, route.slice(1), 'index.html'))); // Packaged by the blog overlay.
 const verifyPageLinks = (html, label) => {
   const base = new URL(label === 'index.html' ? '/' : '/' + label.replace(/index\.html$/, ''), 'https://glorystarwearing.com');
   for (const match of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
